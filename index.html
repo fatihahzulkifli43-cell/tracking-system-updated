@@ -72,7 +72,7 @@
     margin:0;
   }
   header.top .subtitle{
-    font-size: 12px;
+    font-size: 13px;
     color: var(--text-inverse-soft);
     margin-top: 2px;
   }
@@ -127,27 +127,31 @@
     background: var(--card);
     color: var(--text-main);
     border-radius: var(--radius-lg);
-    padding: 18px;
-    margin-bottom: 14px;
+    padding: 20px 18px;
+    margin-bottom: 16px;
     box-shadow: var(--shadow);
   }
   .card h2{
-    font-size: 13px;
+    font-size: 14px;
     text-transform: uppercase;
     letter-spacing: 0.04em;
     color: var(--text-soft);
-    margin: 0 0 12px;
+    margin: 0 0 14px;
     font-weight: 700;
     display:flex;
     align-items:center;
     gap:6px;
   }
   .card p.hint{
-    font-size: 12.5px;
+    font-size: 13.5px;
     color: var(--text-soft);
-    margin: -4px 0 12px;
-    line-height:1.45;
+    margin: -2px 0 14px;
+    line-height:1.5;
   }
+  /* Elements kept for JS but with no visible text when empty */
+  .card p.hint:empty,
+  .expense-paid-note:empty,
+  .result-block .result-note:empty{ display:none !important; }
 
   /* ============================================================
      SUMMARY CARD (top)
@@ -178,7 +182,7 @@
     padding: 10px 12px;
   }
   .summary-item .label{
-    font-size: 11px;
+    font-size: 12.5px;
     color: var(--text-inverse-soft);
     margin-bottom: 4px;
     display:flex; align-items:center; gap:4px;
@@ -331,7 +335,7 @@
     color: var(--text-soft);
   }
   .expense-paid-note{
-    font-size: 12px;
+    font-size: 13px;
     color: var(--text-soft);
     margin-top: 8px;
     text-align: center;
@@ -392,6 +396,7 @@
     padding: 18px 8px;
     color: var(--text-soft);
     font-size: 13.5px;
+    padding: 14px 8px;
   }
 
   .add-expense-btn{
@@ -437,6 +442,7 @@
   .card.rhb{ border-left: 5px solid var(--blue); }
   .card.maybank{ border-left: 5px solid var(--teal); }
   .card.maybank .row-line.total .value{ color: var(--teal); }
+  .card.maybank .buffer-input-wrap:focus-within{ border-color: var(--teal); }
   .card.asnb{ border-left: 5px solid #7c3aed; }
   .card.tng{ border-left: 5px solid #0891b2; }
   .card.shopeepay{ border-left: 5px solid var(--orange); }
@@ -525,7 +531,7 @@
     text-align:center;
   }
   .shortfall-banner .big{ font-size: 20px; font-weight: 800; }
-  .shortfall-banner .small{ font-size: 12.5px; margin-top: 4px; font-weight:600; opacity:0.85; }
+  .shortfall-banner .small{ font-size: 13px; margin-top: 4px; font-weight:600; opacity:0.85; }
 
   /* ============================================================
      OVERALL SUMMARY (collapsible)
@@ -564,7 +570,7 @@
     border-radius: var(--radius-sm);
     padding: 10px 12px;
   }
-  .overall-item .label{ font-size: 11.5px; color: var(--text-soft); font-weight:600; margin-bottom:3px; }
+  .overall-item .label{ font-size: 12.5px; color: var(--text-soft); font-weight:600; margin-bottom:3px; }
   .overall-item .value{ font-size: 16px; font-weight: 800; color: var(--text-main); }
   .overall-item.wide{ grid-column: 1/-1; }
   .overall-item.accent .value{ color: var(--teal); }
@@ -583,9 +589,9 @@
     border-radius: var(--radius-md);
     padding: 14px 14px 12px;
   }
-  .totals-tile .label{ font-size: 12px; font-weight: 700; letter-spacing: 0.02em; margin-bottom: 4px; }
+  .totals-tile .label{ font-size: 13px; font-weight: 700; letter-spacing: 0.02em; margin-bottom: 4px; }
   .totals-tile .value{ font-size: 24px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
-  .totals-tile .formula{ font-size: 11px; margin-top: 4px; line-height: 1.4; opacity: 0.8; }
+  .totals-tile .formula{ font-size: 12px; margin-top: 4px; line-height: 1.4; opacity: 0.75; }
   .totals-tile.all{ background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); }
   .totals-tile.all .value{ color: var(--text-inverse); }
   .totals-tile.available{ background: rgba(20,184,166,0.14); border: 1px solid rgba(20,184,166,0.35); }
@@ -601,23 +607,23 @@
   .acct-row .acct-name{ font-size: 13.5px; font-weight: 700; display:flex; align-items:center; gap:6px; }
   .acct-row .acct-dot{ width:9px; height:9px; border-radius:999px; flex:0 0 auto; }
   .acct-row .acct-badge{
-    font-size: 10px; font-weight: 700; color: #5eead4;
+    font-size: 11px; font-weight: 700; color: #5eead4;
     background: rgba(20,184,166,0.14); border-radius: 999px; padding: 2px 6px;
   }
   .acct-row .acct-right{ text-align:right; }
   .acct-row .acct-value{ font-size: 15px; font-weight: 700; }
   .acct-row .acct-value.missing{ color: var(--amber); font-size: 13px; }
-  .acct-row .acct-src{ font-size: 10.5px; color: var(--text-inverse-soft); margin-top: 1px; }
+  .acct-row .acct-src{ font-size: 12px; color: var(--text-inverse-soft); margin-top: 1px; }
   .totals-warning{
     margin-top: 12px;
     background: rgba(245,158,11,0.12);
     color: #fcd34d;
     border-radius: var(--radius-sm);
     padding: 10px 12px;
-    font-size: 12.5px;
+    font-size: 13px;
     line-height: 1.45;
   }
-  .totals-footnote{ font-size: 11.5px; color: var(--text-inverse-soft); margin-top: 10px; line-height: 1.5; }
+  .totals-footnote{ font-size: 12.5px; color: var(--text-inverse-soft); margin-top: 10px; line-height: 1.5; }
   @media (max-width: 480px){
     .totals-grid{ grid-template-columns: 1fr; }
   }
@@ -715,14 +721,14 @@
     margin-top: 8px;
   }
   .notes-meta .notes-count{
-    font-size: 11.5px;
+    font-size: 12.5px;
     color: var(--text-soft);
   }
   .notes-clear-btn{
     border:none;
     background:none;
     color: var(--red);
-    font-size: 12.5px;
+    font-size: 13px;
     font-weight: 700;
     cursor: pointer;
     padding: 4px 6px;
@@ -731,7 +737,7 @@
 
   footer.app-footer{
     text-align:center;
-    font-size: 11.5px;
+    font-size: 12.5px;
     color: var(--text-inverse-soft);
     margin-top: 6px;
     padding: 0 20px;
@@ -741,6 +747,126 @@
   @media (min-width: 640px){
     .app{ padding-top: 28px; }
   }
+
+  /* ============================================================
+     v2 ADDITIONS — expense payment status, receipts, export, months
+     ============================================================ */
+  .expense-row{ flex-wrap: wrap; }
+  .expense-status{
+    flex: 1 0 100%;
+    padding-left: 32px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-soft);
+    line-height: 1.45;
+    margin-top: -2px;
+  }
+  .expense-status:empty{ display:none; }
+  .expense-status.st-paid{ color: var(--green); }
+  .expense-status.st-partial{ color: #b45309; }
+  .expense-status .over{ display:block; color: var(--red); font-weight:700; }
+  .expense-row .paid-checkbox.partial{
+    background: var(--amber);
+    border-color: var(--amber);
+    font-weight: 800;
+  }
+  .expense-row .paid-checkbox.linked{ border-style: dashed; }
+  .expense-row .paid-checkbox.linked.checked,
+  .expense-row .paid-checkbox.linked.partial{ border-style: solid; }
+
+  .wd-link-row{
+    display:flex;
+    gap:8px;
+    align-items:center;
+    margin-top: 8px;
+    flex-wrap: wrap;
+  }
+  .wd-link-row .pocket-select{ flex: 1 1 160px; }
+  .receipt-ctrl{
+    flex: 0 0 auto;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    margin-left:auto;
+  }
+  .receipt-btn{
+    position: relative;
+    overflow: hidden;
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    border: 1.5px solid #dbe2ec;
+    background: #fff;
+    color: var(--text-main);
+    border-radius: 999px;
+    padding: 7px 11px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    font-family: var(--font);
+  }
+  .receipt-btn:active{ transform: scale(0.96); }
+  .receipt-btn.review{ border-color: transparent; background: var(--blue-soft); color: var(--blue); }
+  .receipt-btn.busy{ opacity: .6; pointer-events:none; }
+  .receipt-file{
+    position:absolute; inset:0; opacity:0; width:100%; height:100%; cursor:pointer; font-size: 16px;
+  }
+  .receipt-chip{
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--green);
+    background: var(--green-soft);
+    border-radius: 999px;
+    padding: 6px 9px;
+    white-space: nowrap;
+  }
+
+  .month-actions{
+    display:flex;
+    gap:8px;
+    margin: 0 0 16px;
+  }
+  .month-action-btn{
+    flex:1;
+    padding: 11px 10px;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255,255,255,0.08);
+    background: var(--bg-elevated);
+    color: var(--text-inverse);
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: var(--font);
+  }
+  .month-action-btn:active{ transform: scale(0.98); }
+  .month-action-btn.excel{ background: rgba(22,163,74,0.16); border-color: rgba(22,163,74,0.4); color: #86efac; }
+  .reset-btn.delete-month{ background: #fde2dd; color: #b42318; }
+
+  .modal-box p{ white-space: pre-line; }
+  .modal-actions{ flex-wrap: wrap; }
+  .modal-actions .extra{ flex: 1 0 100%; background: var(--green-soft); color: var(--green); }
+  .modal-actions .extra.done{ opacity: .75; }
+
+  .receipt-box{ max-height: 92vh; display:flex; flex-direction:column; }
+  .receipt-box p{ margin-bottom: 12px; }
+  .receipt-img-wrap{
+    flex: 1 1 auto;
+    min-height: 120px;
+    overflow: auto;
+    background: var(--card-muted);
+    border-radius: var(--radius-md);
+    margin-bottom: 14px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+  }
+  .receipt-img-wrap img{ max-width: 100%; max-height: 60vh; display:block; border-radius: var(--radius-sm); }
+  .receipt-img-msg{ font-size: 13.5px; color: var(--text-soft); padding: 20px; }
+  .modal-actions .replace{ flex:1; padding:13px; border-radius: var(--radius-md); font-size:14.5px; font-weight:700; cursor:pointer; position:relative; overflow:hidden; background: var(--blue-soft); color: var(--blue); text-align:center; display:flex; align-items:center; justify-content:center; }
+  .modal-actions .danger{ background: var(--red-soft); color: var(--red); }
+  .modal-actions .danger.armed{ background: var(--red); color:#fff; }
 </style>
 </head>
 <body>
@@ -750,7 +876,7 @@
   <header class="top">
     <div>
       <h1>💸 Money Tracker</h1>
-      <div class="subtitle" id="monthSubtitle">September 2026</div>
+      <div class="subtitle" id="monthSubtitle">November 2026</div>
     </div>
     <div class="save-indicator" id="saveIndicator">✓ Saved</div>
   </header>
@@ -758,9 +884,10 @@
   <!-- MONTH TABS -->
   <div class="month-tabs" id="monthTabs"></div>
 
+
   <!-- MONTHLY SUMMARY -->
   <div class="summary-card">
-    <h2 id="summaryTitle">September 2026</h2>
+    <h2 id="summaryTitle">November 2026</h2>
     <div class="summary-grid">
       <div class="summary-item">
         <div class="label">💰 Income</div>
@@ -793,9 +920,8 @@
   <!-- EXPENSES -->
   <div class="card">
     <h2>🧾 Expenses</h2>
-    <p class="hint">Tandakan ✓ bila dah bayar — amount akan terus ditolak dari "Baki Expenses Reserved Tinggal" dalam RHB (tak payah catat sebagai pengeluaran lagi).</p>
     <div id="expenseList"></div>
-    <div class="empty-state" id="emptyExpenses" style="display:none;">No expenses yet. Add your first one below.</div>
+    <div class="empty-state" id="emptyExpenses" style="display:none;">No expenses yet.</div>
     <button class="add-expense-btn" id="addExpenseBtn">+ Add Expense</button>
     <div class="expense-total-row">
       <div class="label">Total Expenses</div>
@@ -807,8 +933,7 @@
 
   <!-- RHB -->
   <div class="card rhb">
-    <h2>🏦 RHB — Protected Money</h2>
-    <p class="hint">Money kept in RHB for reserved expenses only. This money is not counted as freely spendable Maybank money. Emergency fund is kept in ShopeePay Money+ / TNG Go+, not in RHB.</p>
+    <h2>🏦 RHB</h2>
 
     <div class="row-line">
       <div class="label">Expenses Reserved (Still Needed)</div>
@@ -823,12 +948,12 @@
     <div class="maybank-divider"></div>
 
     <h2 style="margin-top:18px;">🔀 Pergerakan RHB</h2>
-    <p class="hint">Catat setiap pergerakan duit RHB — <strong>➖ tolak</strong> bila ambik keluar (untuk expenses yang disenaraikan atau perbelanjaan suka2 sebab duit Maybank dah habis), <strong>➕ tambah</strong> bila top-up balik ke RHB. Nota: expense yang dah ditandakan ✓ kat atas dah automatik ditolak dari baki Expenses, tak payah catat lagi kat sini — <strong>kecuali</strong> kalau amount sebenar yang keluar dari bank lain sikit (cth: RM193 bukan RM200 sebab bank charge). Dalam kes tu, catat je amount sebenar di sini dan link ke expense tu (🔗) — bila expense ditandakan ✓, app takkan double-count.</p>
+  
 
     <div id="rhbWithdrawalList"></div>
-    <div class="empty-state" id="emptyRhbWithdrawals" style="display:none;">Belum ada pergerakan RHB dicatat. Setiap kali ambik atau top-up duit RHB, catat di sini.</div>
+    <div class="empty-state" id="emptyRhbWithdrawals" style="display:none;">Belum ada pergerakan.</div>
     <button class="add-expense-btn" id="addRhbWithdrawalBtn">+ Catat Pergerakan RHB</button>
-    <button class="add-expense-btn" id="autoLinkBtn" style="margin-top:8px; border-style:solid; background:var(--blue-soft); color:var(--blue);">🔗 Auto-link ikut nama (elak double-count)</button>
+    <button class="add-expense-btn" id="autoLinkBtn" style="margin-top:8px; border-style:solid; background:var(--blue-soft); color:var(--blue);">🔗 Auto-link ikut nama</button>
 
     <div class="row-line total">
       <div class="label">Jumlah Bersih Diambil dari RHB</div>
@@ -842,16 +967,15 @@
 
     <div class="shortfall-banner" id="rhbExpensesOverBanner" style="display:none;">
       <div class="big" id="rhbExpensesOverAmount">⚠️ Expenses Reserved lebih guna RM0.00</div>
-      <div class="small">Pengeluaran dari RHB / expense yang dibayar dah melebihi jumlah yang direserve untuk bulan ni.</div>
+      <div class="small">Bayaran melebihi jumlah yang direserve.</div>
     </div>
 
     <div class="maybank-divider" style="margin-top:18px;"></div>
 
     <h2 style="margin-top:18px;">✅ Semak Baki RHB (Bank)</h2>
-    <p class="hint">Optional — masukkan baki RHB sebenar ikut app bank untuk pastikan catatan pergerakan di atas padan dengan baki sebenar.</p>
 
     <div class="buffer-input-row">
-      <div class="label">Baki RHB Sekarang (Bank)</div>
+      <div class="label">Baki RHB</div>
       <div class="buffer-input-wrap" style="width:150px;">
         <span>RM</span>
         <input type="number" inputmode="decimal" step="0.01" min="0" id="rhbBalanceInput" placeholder="0.00">
@@ -866,7 +990,7 @@
 
   <!-- MAYBANK -->
   <div class="card maybank">
-    <h2>💳 Maybank — Perbelanjaan Lain-lain</h2>
+    <h2>💳 Maybank</h2>
 
     <div class="row-line" id="maybankAvailableRefRow">
       <div class="label">Available (Awal)</div>
@@ -875,41 +999,52 @@
 
     <div class="shortfall-banner" id="shortfallBanner" style="display:none;">
       <div class="big" id="shortfallAmount">⚠️ Short by RM0.00</div>
-      <div class="small">Income is not enough to cover the RHB reserves.</div>
+      <div class="small">Income tak cukup untuk RHB reserves.</div>
     </div>
 
     <div class="maybank-divider"></div>
 
-    <h2 style="margin-top:18px;">➕ Income Luar untuk Suka2</h2>
-    <p class="hint">Duit yang masuk terus ke Maybank untuk suka2 — bukan dari income bulanan yang dah dikira kat atas. Cth: bonus, duit raya, side income, jual barang.</p>
+    <h2 style="margin-top:18px;">🔀 Pergerakan Maybank</h2>
 
-    <div id="extraIncomeList"></div>
-    <div class="empty-state" id="emptyExtraIncome" style="display:none;">Tiada income luar dicatat lagi.</div>
-    <button class="add-expense-btn" id="addExtraIncomeBtn">+ Catat Income Luar</button>
+    <div id="maybankMovementList"></div>
+    <div class="empty-state" id="emptyMaybankMovements" style="display:none;">Belum ada pergerakan.</div>
+    <button class="add-expense-btn" id="addMaybankMovementBtn">+ Catat Pergerakan Maybank</button>
 
-    <div class="row-line" id="maybankExtraIncomeRow" style="display:none;">
-      <div class="label">➕ Income Luar untuk Suka2</div>
-      <div class="value" id="maybankExtraIncomeValue">RM0.00</div>
+    <div class="row-line">
+      <div class="label">Total Masuk</div>
+      <div class="value" id="maybankTotalIn">RM0.00</div>
     </div>
-    <div class="row-line total" id="maybankAdjustedRow" style="display:none;">
-      <div class="label">Jumlah Tersedia (Total)</div>
-      <div class="value" id="maybankAdjustedValue">RM0.00</div>
+    <div class="row-line">
+      <div class="label">Total Keluar</div>
+      <div class="value" id="maybankTotalOut">RM0.00</div>
+    </div>
+    <div class="row-line">
+      <div class="label">Net Movement</div>
+      <div class="value" id="maybankNetMovement">RM0.00</div>
+    </div>
+    <div class="row-line total">
+      <div class="label">Baki Maybank Sepatutnya</div>
+      <div class="value" id="maybankExpectedBalance">RM0.00</div>
     </div>
 
     <div class="maybank-divider"></div>
 
     <h2 style="margin-top:18px;">🧮 Kira Perbelanjaan Sebenar</h2>
-    <p class="hint">Tak ingat belanja apa? Takpe — masukkan je baki Maybank yang tinggal sekarang, app akan kira sendiri berapa yang dah dibelanjakan.</p>
 
     <div class="buffer-input-row">
-      <div class="label">Baki Maybank Sekarang</div>
+      <div class="label">Baki Maybank</div>
       <div class="buffer-input-wrap" style="width:150px;">
         <span>RM</span>
         <input type="number" inputmode="decimal" step="0.01" min="0" id="maybankBalanceInput" placeholder="0.00">
       </div>
     </div>
 
-    <p class="hint" id="maybankEmptyHint" style="margin-top:10px; margin-bottom:0;">Belum masukkan baki semasa lagi.</p>
+    <div class="row-line" id="maybankReconcileRow" style="display:none;">
+      <div class="label" id="maybankReconcileLabel">Berbanding catatan</div>
+      <div class="value" id="maybankReconcileValue">RM0.00</div>
+    </div>
+
+    <p class="hint" id="maybankEmptyHint" style="margin-top:10px; margin-bottom:0;"></p>
 
     <div id="maybankBalanceResultBlock" class="result-block" style="display:none;">
       <div class="result-label">Baki Tinggal untuk Berbelanja</div>
@@ -924,16 +1059,15 @@
 
     <div class="shortfall-banner" id="maybankSurplusBanner" style="display:none;">
       <div class="big" id="maybankSurplusAmount">ℹ️ Baki lebih RM0.00</div>
-      <div class="small">Baki semasa lebih tinggi dari jumlah yang sepatutnya ada — semak semula angka yang dimasukkan.</div>
+      <div class="small">Lebih tinggi dari sepatutnya — semak semula.</div>
     </div>
   </div>
 
   <!-- ASNB -->
   <div class="card asnb">
     <h2>💰 ASNB</h2>
-    <p class="hint">Catat setiap kali masuk (simpanan/dividen) atau keluar (withdraw) — sekadar rekod, tak dikira dalam mana-mana total di atas. Baki ASNB dikira dalam 💰 Total Account Balances di bawah.</p>
     <div id="asnbList"></div>
-    <div class="empty-state" id="emptyAsnb" style="display:none;">Belum ada catatan ASNB lagi.</div>
+    <div class="empty-state" id="emptyAsnb" style="display:none;">Belum ada catatan.</div>
     <button class="add-expense-btn" id="addAsnbBtn">+ Catat Transaksi ASNB</button>
 
     <div class="row-line">
@@ -961,9 +1095,8 @@
   <!-- TNG -->
   <div class="card tng">
     <h2>🚗 TNG Go+</h2>
-    <p class="hint">Catat setiap kali reload (masuk) atau guna untuk toll/parking (keluar) — sekadar rekod, tak dikira dalam mana-mana total di atas. Baki TNG Go+ dikira dalam 💰 Total Account Balances di bawah.</p>
     <div id="tngList"></div>
-    <div class="empty-state" id="emptyTng" style="display:none;">Belum ada catatan TNG lagi.</div>
+    <div class="empty-state" id="emptyTng" style="display:none;">Belum ada catatan.</div>
     <button class="add-expense-btn" id="addTngBtn">+ Catat Transaksi TNG</button>
 
     <div class="row-line">
@@ -991,9 +1124,8 @@
   <!-- SHOPEEPAY MONEY+ -->
   <div class="card shopeepay">
     <h2>🛍️ ShopeePay Money+</h2>
-    <p class="hint">Simpanan kecemasan. Catat setiap kali masuk (top-up / simpanan / pulangan harian) atau keluar (guna / withdraw). Baki ShopeePay Money+ dikira dalam 💰 Total Account Balances di bawah.</p>
     <div id="spList"></div>
-    <div class="empty-state" id="emptySp" style="display:none;">Belum ada catatan ShopeePay Money+ lagi.</div>
+    <div class="empty-state" id="emptySp" style="display:none;">Belum ada catatan.</div>
     <button class="add-expense-btn" id="addSpBtn">+ Catat Transaksi ShopeePay Money+</button>
 
     <div class="row-line">
@@ -1022,7 +1154,7 @@
   <!-- OVERALL PERIOD SUMMARY -->
   <div class="card">
     <button class="overall-toggle" id="overallToggle">
-      <h2 style="margin:0;">📊 Overall Summary (Sep 2026 – Mar 2027)</h2>
+      <h2 style="margin:0;" id="overallTitle">📊 Overall Summary (Nov 2026 – May 2027)</h2>
       <span class="chev">▾</span>
     </button>
     <div class="overall-body" id="overallBody">
@@ -1032,8 +1164,16 @@
           <div class="value" id="ovIncome">RM0.00</div>
         </div>
         <div class="overall-item">
-          <div class="label">Total Expenses Reserved</div>
+          <div class="label">Total Expenses</div>
           <div class="value" id="ovExpenses">RM0.00</div>
+        </div>
+        <div class="overall-item">
+          <div class="label">Total Expenses Dibayar</div>
+          <div class="value" id="ovPaid">RM0.00</div>
+        </div>
+        <div class="overall-item">
+          <div class="label">Total Expenses Belum Dibayar</div>
+          <div class="value" id="ovOutstanding">RM0.00</div>
         </div>
         <div class="overall-item">
           <div class="label">Total RHB Required</div>
@@ -1053,9 +1193,8 @@
 
   <!-- NOTES / CATATAN -->
   <div class="card">
-    <h2>📝 Catatan (<span id="notesMonthLabel">September 2026</span>)</h2>
-    <p class="hint">Nota untuk bulan ni je — bila tukar bulan, catatan lain akan keluar.</p>
-    <textarea class="notes-textarea" id="notesInput" placeholder="Tulis catatan awak di sini... contohnya reminder bayaran, benda nak follow up, dll."></textarea>
+    <h2>📝 Catatan (<span id="notesMonthLabel">November 2026</span>)</h2>
+    <textarea class="notes-textarea" id="notesInput" placeholder="Tulis catatan di sini…"></textarea>
     <div class="notes-meta">
       <span class="notes-count" id="notesCount">0 aksara</span>
       <button class="notes-clear-btn" id="notesClearBtn" type="button">Kosongkan</button>
@@ -1064,35 +1203,43 @@
 
   <!-- TOTAL ACCOUNT BALANCES -->
   <div class="summary-card totals-card">
-    <h2>💰 Total Account Balances <span style="font-weight:600; color:var(--text-inverse-soft); font-size:12px;">(<span id="totalsMonthLabel">Sep 2026</span>)</span></h2>
+    <h2>💰 Total Account Balances <span style="font-weight:600; color:var(--text-inverse-soft); font-size:13px; text-transform:none;">(<span id="totalsMonthLabel">Nov 2026</span>)</span></h2>
     <div class="totals-grid">
       <div class="totals-tile all">
         <div class="label">Total All</div>
         <div class="value" id="totalAllValue">RM0.00</div>
-        <div class="formula">RHB + ASNB + TNG Go+ + Maybank + ShopeePay Money+</div>
+        <div class="formula">Semua akaun</div>
       </div>
       <div class="totals-tile available">
         <div class="label">Total Available</div>
         <div class="value" id="totalAvailableValue">RM0.00</div>
-        <div class="formula">TNG Go+ + Maybank + ShopeePay Money+</div>
+        <div class="formula">Tanpa RHB &amp; ASNB</div>
       </div>
     </div>
     <div id="accountBalanceList"></div>
     <div class="totals-warning" id="totalsWarning" style="display:none;"></div>
-    <div class="totals-footnote">Guna baki sebenar yang dimasukkan untuk bulan ni. Kalau belum ada, guna baki sebenar terkini dari bulan sebelum, atau baki ikut catatan bulan ni (kalau ada catatan). Hanya baki akaun dijumlahkan — income, transfer dan catatan transaksi tak dikira dua kali.</div>
+    <div class="totals-footnote">Guna baki sebenar bulan ni, atau yang terkini jika belum diisi.</div>
+  </div>
+
+  <!-- MONTH ACTIONS -->
+  <div class="month-actions">
+    <button class="month-action-btn excel" id="downloadExcelBtn" type="button">⬇️ Download Excel (<span id="excelMonthLabel">Nov 2026</span>)</button>
   </div>
 
   <!-- RESET -->
   <div class="card">
-    <h2>⚙️ Reset</h2>
+    <h2>⚙️ Reset &amp; Bulan</h2>
     <div class="reset-row">
       <button class="reset-btn month" id="resetMonthBtn">Reset This Month</button>
       <button class="reset-btn all" id="resetAllBtn">Reset All Data</button>
     </div>
+    <div class="reset-row" style="margin-top:10px;">
+      <button class="reset-btn delete-month" id="deleteMonthBtn">🗑️ Delete Month (<span id="deleteMonthLabel">Nov 2026</span>)</button>
+    </div>
   </div>
 
   <footer class="app-footer">
-    All data is stored locally in this browser only. No account, backend, or internet connection required.
+    Data disimpan dalam browser ini sahaja. Gambar resit disimpan dalam IndexedDB browser ini.
   </footer>
 
 </div>
@@ -1103,8 +1250,28 @@
     <h3 id="modalTitle">Are you sure?</h3>
     <p id="modalMessage">This action cannot be undone.</p>
     <div class="modal-actions">
+      <button class="extra" id="modalExtra" style="display:none;"></button>
       <button class="cancel" id="modalCancel">Cancel</button>
       <button class="confirm" id="modalConfirm">Yes, Reset</button>
+    </div>
+  </div>
+</div>
+
+<!-- RECEIPT REVIEW MODAL -->
+<div class="modal-overlay" id="receiptOverlay">
+  <div class="modal-box receipt-box">
+    <h3 id="receiptTitle">Receipt</h3>
+    <p id="receiptMeta"></p>
+    <div class="receipt-img-wrap">
+      <img id="receiptImg" alt="Receipt" style="display:none;">
+      <div class="receipt-img-msg" id="receiptImgMsg">Memuatkan…</div>
+    </div>
+    <div class="modal-actions">
+      <label class="replace" id="receiptReplaceLabel">🔄 Replace
+        <input type="file" accept="image/*" class="receipt-file" id="receiptReplaceInput">
+      </label>
+      <button class="danger" id="receiptDeleteBtn" type="button">🗑️ Delete</button>
+      <button class="cancel" id="receiptCloseBtn" type="button">Close</button>
     </div>
   </div>
 </div>
@@ -1116,54 +1283,177 @@
   /* ============================================================
      CONSTANTS
      ============================================================ */
-  var STORAGE_KEY = "moneyTrackerData_v1";
+  var STORAGE_KEY = "moneyTrackerData_v1";               // unchanged — existing data keeps loading
+  var BACKUP_KEY = "moneyTrackerData_v1_backup_before_v2"; // one-time copy of the pre-update data
+  var SCHEMA_VERSION = 2;
+  var ACTIVE_MONTH_COUNT = 7;
+  var DEFAULT_FIRST_MONTH = "2026-11";
 
-  var MONTHS = [
-    { key: "2026-09", label: "September 2026", short: "Sep 2026" },
-    { key: "2026-10", label: "October 2026",   short: "Oct 2026" },
-    { key: "2026-11", label: "November 2026",  short: "Nov 2026" },
-    { key: "2026-12", label: "December 2026",  short: "Dec 2026" },
-    { key: "2027-01", label: "January 2027",   short: "Jan 2027" },
-    { key: "2027-02", label: "February 2027",  short: "Feb 2027" },
-    { key: "2027-03", label: "March 2027",     short: "Mar 2027" }
+  var MONTH_LONG = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  var MONTH_SHORT = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+  function isMonthKey(k){ return typeof k === "string" && /^\d{4}-(0[1-9]|1[0-2])$/.test(k); }
+  function monthMeta(key){
+    var y = parseInt(key.slice(0, 4), 10), m = parseInt(key.slice(5, 7), 10);
+    return { key: key, label: MONTH_LONG[m - 1] + " " + y, short: MONTH_SHORT[m - 1] + " " + y };
+  }
+  function pad2(n){ return (n < 10 ? "0" : "") + n; }
+  function nextMonthKey(key){
+    var y = parseInt(key.slice(0, 4), 10), m = parseInt(key.slice(5, 7), 10) + 1;
+    if(m > 12){ m = 1; y++; }
+    return y + "-" + pad2(m);
+  }
+  function defaultMonthKeys(){
+    var keys = [DEFAULT_FIRST_MONTH];
+    while(keys.length < ACTIVE_MONTH_COUNT) keys.push(nextMonthKey(keys[keys.length - 1]));
+    return keys;
+  }
+  function todayISO(){
+    var d = new Date();
+    return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+  }
+
+  // Active months are now derived from the saved data (state.months keys,
+  // sorted) instead of a fixed list, so a deleted month stays deleted and the
+  // new month survives a refresh. Format of each month object is unchanged.
+  var MONTHS = [];
+  function refreshMonths(){
+    MONTHS = Object.keys(state.months).filter(isMonthKey).sort().map(monthMeta);
+  }
+  function currentMeta(){ return monthMeta(state.selectedMonth); }
+
+  // Every account that has a movement log. Order = order linked payments are
+  // applied against an expense when working out how much of it is paid.
+  var MOVE_ACCOUNTS = [
+    { key: "rhb",     name: "RHB",              listKey: "rhbWithdrawals",   idPrefix: "wd"   },
+    { key: "maybank", name: "Maybank",          listKey: "maybankMovements", idPrefix: "mb"   },
+    { key: "tng",     name: "TNG Go+",          listKey: "tngEntries",       idPrefix: "tng"  },
+    { key: "sp",      name: "ShopeePay Money+", listKey: "spEntries",        idPrefix: "sp"   },
+    { key: "asnb",    name: "ASNB",             listKey: "asnbEntries",      idPrefix: "asnb" }
   ];
+  function moveAccount(key){
+    for(var i = 0; i < MOVE_ACCOUNTS.length; i++) if(MOVE_ACCOUNTS[i].key === key) return MOVE_ACCOUNTS[i];
+    return null;
+  }
+
+  var MOVE_UI = {
+    rhb:     { listId: "rhbWithdrawalList",   emptyId: "emptyRhbWithdrawals",   defaultDir: "out",
+               dirOptions: [{ value: "out", text: "⬇️ Keluar" }, { value: "in", text: "⬆️ Masuk" }] },
+    maybank: { listId: "maybankMovementList", emptyId: "emptyMaybankMovements", defaultDir: "in", noLink: true,
+               dirOptions: [{ value: "in", text: "➕ Masuk" }, { value: "out", text: "➖ Keluar" }] },
+    asnb:    { listId: "asnbList", emptyId: "emptyAsnb", defaultDir: "in", noLink: true,
+               dirOptions: [{ value: "in", text: "⬆️ Masuk" }, { value: "out", text: "⬇️ Keluar" }] },
+    tng:     { listId: "tngList",  emptyId: "emptyTng",  defaultDir: "in", noLink: true,
+               dirOptions: [{ value: "in", text: "⬆️ Masuk" }, { value: "out", text: "⬇️ Keluar" }] },
+    sp:      { listId: "spList",   emptyId: "emptySp",   defaultDir: "in", noLink: true,
+               dirOptions: [{ value: "in", text: "⬆️ Masuk" }, { value: "out", text: "⬇️ Keluar" }] }
+  };
+
+  // Only RHB movements can be linked to an expense.
+  function canLink(accountKey){ return !(MOVE_UI[accountKey] && MOVE_UI[accountKey].noLink); }
+  var LINK_ACCOUNTS = MOVE_ACCOUNTS.filter(function(a){ return canLink(a.key); });
 
   /* ============================================================
      STATE
      ============================================================ */
-  var state = null;         // { selectedMonth, months: { key: { income, expenses:[{id,name,amount}], rhbWithdrawals:[{id,name,amount,pocket,direction}], maybankExtraIncome:[{id,name,amount}], spEntries:[{id,name,amount,direction}], spCurrentBalance } } }
-  var expenseIdCounter = 1;
-  var withdrawalIdCounter = 1;
-  var extraIncomeIdCounter = 1;
-  var asnbIdCounter = 1;
-  var tngIdCounter = 1;
-  var spIdCounter = 1;
-  var pendingResetAction = null; // function to run if modal confirmed
+  var state = null; // { schemaVersion, selectedMonth, counters, months: { "YYYY-MM": monthObject } }
+  // ID counters only ever go up (also across Reset), so a transaction ID is
+  // never reused — receipts are keyed by month + account + transaction ID.
+  var counters = { exp: 1, wd: 1, mb: 1, asnb: 1, tng: 1, sp: 1 };
+  var pendingResetAction = null;
+  var pendingExtraAction = null;
 
   function emptyMonth(){
-    return { income: 0, expenses: [], rhbWithdrawals: [], maybankExtraIncome: [], maybankCurrentBalance: null, rhbCurrentBalance: null, notes: "", asnbEntries: [], asnbCurrentBalance: null, tngEntries: [], tngCurrentBalance: null, spEntries: [], spCurrentBalance: null };
+    return { income: 0, expenses: [], rhbWithdrawals: [], maybankMovements: [], maybankCurrentBalance: null, rhbCurrentBalance: null, notes: "", asnbEntries: [], asnbCurrentBalance: null, tngEntries: [], tngCurrentBalance: null, spEntries: [], spCurrentBalance: null };
   }
 
-  function defaultState(){
+  function defaultState(keys){
+    keys = keys || defaultMonthKeys();
     var months = {};
-    MONTHS.forEach(function(m){ months[m.key] = emptyMonth(); });
-    return { selectedMonth: MONTHS[0].key, months: months };
+    keys.forEach(function(k){ months[k] = emptyMonth(); });
+    return { schemaVersion: SCHEMA_VERSION, selectedMonth: keys[0], months: months };
+  }
+
+  function newId(prefix){
+    var id = prefix + counters[prefix];
+    counters[prefix]++;
+    return id;
   }
 
   /* ============================================================
      PERSISTENCE
      ============================================================ */
-  function loadState(){
-    try{
-      var raw = localStorage.getItem(STORAGE_KEY);
-      if(!raw) return defaultState();
-      var parsed = JSON.parse(raw);
-      if(!parsed || !parsed.months) return defaultState();
+  function safeSetItem(key, value){
+    try{ localStorage.setItem(key, value); return true; }
+    catch(err){ console.warn("Could not write " + key, err); return false; }
+  }
 
-      // ensure every expected month exists (in case of future edits)
-      MONTHS.forEach(function(m){
-        if(!parsed.months[m.key]) parsed.months[m.key] = emptyMonth();
-        var mo = parsed.months[m.key];
+  function normalizeMovements(list, defaultDir, expenses){
+    list.forEach(function(x){
+      if(typeof x.amount !== "number" || isNaN(x.amount)) x.amount = 0;
+      if(typeof x.name !== "string") x.name = "";
+      if(x.direction !== "in" && x.direction !== "out") x.direction = defaultDir;
+      if(typeof x.linkedExpenseId !== "string" || !x.linkedExpenseId) x.linkedExpenseId = null;
+      // drop stale links pointing at expenses that no longer exist
+      if(x.linkedExpenseId && !expenses.some(function(e){ return e.id === x.linkedExpenseId; })){
+        x.linkedExpenseId = null;
+      }
+    });
+  }
+
+  function maxIdNumber(list, current){
+    var max = current;
+    list.forEach(function(x){
+      var n = parseInt(String(x.id).replace(/[^0-9]/g, ""), 10);
+      if(!isNaN(n) && n > max) max = n;
+    });
+    return max;
+  }
+
+  function loadState(){
+    var raw = null;
+    try{ raw = localStorage.getItem(STORAGE_KEY); }
+    catch(err){ console.error("localStorage not available.", err); return defaultState(); }
+    if(!raw) return defaultState();
+
+    var parsed;
+    try{ parsed = JSON.parse(raw); }
+    catch(err){
+      // keep the unreadable data instead of silently overwriting it
+      safeSetItem(STORAGE_KEY + "_unreadable_" + Date.now(), raw);
+      console.error("Saved data could not be read; a copy was kept.", err);
+      return defaultState();
+    }
+    if(!parsed || typeof parsed.months !== "object" || !parsed.months){
+      safeSetItem(STORAGE_KEY + "_unreadable_" + Date.now(), raw);
+      return defaultState();
+    }
+
+    // One-time backup of the data exactly as it was before this version
+    // touched it (only written once, never overwritten).
+    if(parsed.schemaVersion !== SCHEMA_VERSION){
+      try{
+        if(!localStorage.getItem(BACKUP_KEY)) safeSetItem(BACKUP_KEY, raw);
+      }catch(e){ /* ignore */ }
+    }
+
+    try{
+      // Active months = the month keys saved in the data. Old data has exactly
+      // Nov 2026 – May 2027, so nothing changes for existing users.
+      var keys = Object.keys(parsed.months).filter(isMonthKey).sort();
+      if(keys.length === 0){
+        defaultMonthKeys().forEach(function(k){ parsed.months[k] = emptyMonth(); });
+        keys = defaultMonthKeys();
+      }
+      while(keys.length < ACTIVE_MONTH_COUNT){
+        var nk = nextMonthKey(keys[keys.length - 1]);
+        parsed.months[nk] = emptyMonth();
+        keys.push(nk);
+      }
+
+      keys.forEach(function(k){
+        if(!parsed.months[k] || typeof parsed.months[k] !== "object") parsed.months[k] = emptyMonth();
+        var mo = parsed.months[k];
         if(typeof mo.income !== "number" || isNaN(mo.income)) mo.income = 0;
         // The RHB Emergency/Buffer allocation has been retired (emergency fund
         // now lives in ShopeePay Money+ / TNG Go+). An old saved "buffer" value
@@ -1171,110 +1461,83 @@
         if(!Array.isArray(mo.expenses)) mo.expenses = [];
         mo.expenses.forEach(function(e){
           if(typeof e.paid !== "boolean") e.paid = false;
+          if(typeof e.name !== "string") e.name = "";
+          if(typeof e.amount !== "number" || isNaN(e.amount)) e.amount = 0;
         });
         if(!Array.isArray(mo.rhbWithdrawals)) mo.rhbWithdrawals = [];
         mo.rhbWithdrawals.forEach(function(w){
-          if(typeof w.amount !== "number" || isNaN(w.amount)) w.amount = 0;
           // RHB now has a single pocket. Old "emergency" movements were still
           // real bank movements, so they are kept and folded into the RHB
           // (Expenses) pocket; the original pocket is remembered in legacyPocket.
           if(w.pocket === "emergency") w.legacyPocket = "emergency";
           w.pocket = "expenses";
-          if(w.direction !== "in" && w.direction !== "out") w.direction = "out";
-          if(typeof w.name !== "string") w.name = "";
-          if(typeof w.linkedExpenseId !== "string") w.linkedExpenseId = null;
-          // drop stale links pointing at expenses that no longer exist
-          if(w.linkedExpenseId && !mo.expenses.some(function(e){ return e.id === w.linkedExpenseId; })){
-            w.linkedExpenseId = null;
-          }
         });
-        if(!Array.isArray(mo.maybankExtraIncome)) mo.maybankExtraIncome = [];
-        mo.maybankExtraIncome.forEach(function(x){
-          if(typeof x.amount !== "number" || isNaN(x.amount)) x.amount = 0;
-          if(typeof x.name !== "string") x.name = "";
+        normalizeMovements(mo.rhbWithdrawals, "out", mo.expenses);
+
+        if(!Array.isArray(mo.maybankMovements)) mo.maybankMovements = [];
+        // One-time migration: old "Income Luar" entries were money coming into
+        // Maybank, so they become incoming (Masuk) Maybank movements. Nothing is lost.
+        if(Array.isArray(mo.maybankExtraIncome)){
+          mo.maybankExtraIncome.forEach(function(x, i){
+            mo.maybankMovements.push({
+              id: (typeof x.id === "string" && x.id) ? x.id : ("ext" + (i + 1)),
+              name: typeof x.name === "string" ? x.name : "",
+              amount: Number(x.amount),
+              direction: "in"
+            });
+          });
+        }
+        delete mo.maybankExtraIncome;
+        normalizeMovements(mo.maybankMovements, "in", mo.expenses);
+        // Maybank movements are not linked to expenses
+        mo.maybankMovements.forEach(function(x){ x.linkedExpenseId = null; });
+
+        ["maybankCurrentBalance", "rhbCurrentBalance", "asnbCurrentBalance", "tngCurrentBalance", "spCurrentBalance"].forEach(function(bk){
+          if(typeof mo[bk] !== "number" || isNaN(mo[bk])) mo[bk] = null;
         });
-        if(typeof mo.maybankCurrentBalance !== "number" || isNaN(mo.maybankCurrentBalance)){
-          mo.maybankCurrentBalance = null;
-        }
-        if(typeof mo.rhbCurrentBalance !== "number" || isNaN(mo.rhbCurrentBalance)){
-          mo.rhbCurrentBalance = null;
-        }
         if(typeof mo.notes !== "string") mo.notes = "";
-        if(!Array.isArray(mo.asnbEntries)) mo.asnbEntries = [];
-        mo.asnbEntries.forEach(function(x){
-          if(typeof x.amount !== "number" || isNaN(x.amount)) x.amount = 0;
-          if(typeof x.name !== "string") x.name = "";
-          if(x.direction !== "in" && x.direction !== "out") x.direction = "in";
+        ["asnbEntries", "tngEntries", "spEntries"].forEach(function(lk){
+          if(!Array.isArray(mo[lk])) mo[lk] = [];
+          normalizeMovements(mo[lk], "in", mo.expenses);
         });
-        if(typeof mo.asnbCurrentBalance !== "number" || isNaN(mo.asnbCurrentBalance)){
-          mo.asnbCurrentBalance = null;
-        }
-        if(!Array.isArray(mo.tngEntries)) mo.tngEntries = [];
-        mo.tngEntries.forEach(function(x){
-          if(typeof x.amount !== "number" || isNaN(x.amount)) x.amount = 0;
-          if(typeof x.name !== "string") x.name = "";
-          if(x.direction !== "in" && x.direction !== "out") x.direction = "in";
-        });
-        if(typeof mo.tngCurrentBalance !== "number" || isNaN(mo.tngCurrentBalance)){
-          mo.tngCurrentBalance = null;
-        }
-        if(!Array.isArray(mo.spEntries)) mo.spEntries = [];
-        mo.spEntries.forEach(function(x){
-          if(typeof x.amount !== "number" || isNaN(x.amount)) x.amount = 0;
-          if(typeof x.name !== "string") x.name = "";
-          if(x.direction !== "in" && x.direction !== "out") x.direction = "in";
-        });
-        if(typeof mo.spCurrentBalance !== "number" || isNaN(mo.spCurrentBalance)){
-          mo.spCurrentBalance = null;
-        }
       });
-      if(!parsed.selectedMonth || !parsed.months[parsed.selectedMonth]){
-        parsed.selectedMonth = MONTHS[0].key;
+
+      if(!parsed.selectedMonth || !isMonthKey(parsed.selectedMonth) || !parsed.months[parsed.selectedMonth]){
+        parsed.selectedMonth = keys[0];
       }
 
-      // figure out next expense id counter
-      var maxId = 0;
-      var maxWdId = 0;
-      var maxExtraId = 0;
-      var maxAsnbId = 0;
-      var maxTngId = 0;
-      var maxSpId = 0;
+      // ID counters: never lower than any ID already used (or previously saved)
+      var saved = (parsed.counters && typeof parsed.counters === "object") ? parsed.counters : {};
+      var c = { exp: 0, wd: 0, mb: 0, asnb: 0, tng: 0, sp: 0 };
       Object.keys(parsed.months).forEach(function(k){
-        (parsed.months[k].spEntries || []).forEach(function(x){
-          var n6 = parseInt(String(x.id).replace(/[^0-9]/g,""), 10);
-          if(!isNaN(n6) && n6 > maxSpId) maxSpId = n6;
-        });
-        parsed.months[k].expenses.forEach(function(e){
-          var n = parseInt(String(e.id).replace(/[^0-9]/g,""), 10);
-          if(!isNaN(n) && n > maxId) maxId = n;
-        });
-        parsed.months[k].rhbWithdrawals.forEach(function(w){
-          var n2 = parseInt(String(w.id).replace(/[^0-9]/g,""), 10);
-          if(!isNaN(n2) && n2 > maxWdId) maxWdId = n2;
-        });
-        parsed.months[k].maybankExtraIncome.forEach(function(x){
-          var n3 = parseInt(String(x.id).replace(/[^0-9]/g,""), 10);
-          if(!isNaN(n3) && n3 > maxExtraId) maxExtraId = n3;
-        });
-        parsed.months[k].asnbEntries.forEach(function(x){
-          var n4 = parseInt(String(x.id).replace(/[^0-9]/g,""), 10);
-          if(!isNaN(n4) && n4 > maxAsnbId) maxAsnbId = n4;
-        });
-        parsed.months[k].tngEntries.forEach(function(x){
-          var n5 = parseInt(String(x.id).replace(/[^0-9]/g,""), 10);
-          if(!isNaN(n5) && n5 > maxTngId) maxTngId = n5;
+        var mo = parsed.months[k];
+        if(!mo || typeof mo !== "object") return;
+        c.exp  = maxIdNumber(mo.expenses || [], c.exp);
+        c.wd   = maxIdNumber(mo.rhbWithdrawals || [], c.wd);
+        c.mb   = maxIdNumber(mo.maybankMovements || [], c.mb);
+        c.asnb = maxIdNumber(mo.asnbEntries || [], c.asnb);
+        c.tng  = maxIdNumber(mo.tngEntries || [], c.tng);
+        c.sp   = maxIdNumber(mo.spEntries || [], c.sp);
+      });
+      Object.keys(counters).forEach(function(p){
+        var s = Number(saved[p]);
+        counters[p] = Math.max(c[p] + 1, isNaN(s) ? 1 : s);
+      });
+
+      // every record needs a stable string ID (receipts are keyed by it)
+      keys.forEach(function(k){
+        var mo = parsed.months[k];
+        mo.expenses.forEach(function(e){ if(typeof e.id !== "string" || !e.id) e.id = newId("exp"); });
+        MOVE_ACCOUNTS.forEach(function(a){
+          mo[a.listKey].forEach(function(x){ if(typeof x.id !== "string" || !x.id) x.id = newId(a.idPrefix); });
         });
       });
-      expenseIdCounter = maxId + 1;
-      withdrawalIdCounter = maxWdId + 1;
-      extraIncomeIdCounter = maxExtraId + 1;
-      asnbIdCounter = maxAsnbId + 1;
-      tngIdCounter = maxTngId + 1;
-      spIdCounter = maxSpId + 1;
 
+      parsed.schemaVersion = SCHEMA_VERSION;
       return parsed;
     }catch(err){
       console.error("Failed to load saved data, starting fresh.", err);
+      safeSetItem(STORAGE_KEY + "_unreadable_" + Date.now(), raw);
       return defaultState();
     }
   }
@@ -1282,6 +1545,8 @@
   var saveTimer = null;
   function saveState(){
     try{
+      state.schemaVersion = SCHEMA_VERSION;
+      state.counters = counters;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       showSaved();
     }catch(err){
@@ -1307,21 +1572,98 @@
     var formatted = n.toLocaleString("en-MY", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     return (negative ? "-RM" : "RM") + formatted;
   }
+  function num(v){ var n = Number(v); return isNaN(n) ? 0 : n; }
+  function r2(n){ return Math.round(n * 100) / 100; }
 
   /* ============================================================
      CALCULATION LOGIC
      ============================================================ */
-  function calcMonth(monthData){
-    var expensesReserved = monthData.expenses.reduce(function(sum, e){
-      var amt = Number(e.amount);
-      return sum + (isNaN(amt) ? 0 : amt);
-    }, 0);
 
+  // Works out, for every expense, how much is paid and from where.
+  //  • An expense LINKED to one or more movements (any account) is paid by
+  //    exactly what those movements add up to (Keluar minus Masuk per account,
+  //    never below zero), capped at the expense amount. Anything above the
+  //    amount is reported as an overpayment warning and NOT counted as paid.
+  //    For linked expenses the manual paid tick is ignored, so the amount is
+  //    never counted twice (tick + movement).
+  //  • An expense with NO linked movement uses the paid tick as before:
+  //    ticked = fully paid, assumed to come out of the RHB reserve.
+  function calcExpenses(monthData){
+    var linkNet = {};   // expenseId -> { accountKey: net out }
+    var linkMoves = {}; // expenseId -> [ { account, id, name, amount, direction } ]
+    MOVE_ACCOUNTS.forEach(function(a){
+      if(!canLink(a.key)) return; // links on non-RHB accounts are ignored
+      (monthData[a.listKey] || []).forEach(function(m){
+        if(!m.linkedExpenseId) return;
+        var id = m.linkedExpenseId;
+        if(!linkNet[id]) linkNet[id] = {};
+        var amt = num(m.amount);
+        linkNet[id][a.key] = (linkNet[id][a.key] || 0) + (m.direction === "in" ? -amt : amt);
+        (linkMoves[id] = linkMoves[id] || []).push({ account: a.key, id: m.id, name: m.name, amount: amt, direction: m.direction });
+      });
+    });
+
+    var info = {};
+    var t = { total: 0, paid: 0, outstanding: 0, paidTick: 0, overpaid: 0, paidCount: 0, byAccount: {} };
+    MOVE_ACCOUNTS.forEach(function(a){ t.byAccount[a.key] = 0; });
+    var overpaidList = [];
+
+    monthData.expenses.forEach(function(e){
+      var amount = Math.max(num(e.amount), 0);
+      var linked = !!linkNet[e.id];
+      var paidBy = {}, remaining = amount, linkedSum = 0;
+      MOVE_ACCOUNTS.forEach(function(a){
+        var net = linked ? Math.max(linkNet[e.id][a.key] || 0, 0) : 0;
+        linkedSum += net;
+        var use = Math.min(net, remaining);
+        paidBy[a.key] = r2(use);
+        remaining -= use;
+      });
+      var paidLinked = r2(amount - remaining);
+      var paidTick = (!linked && e.paid) ? amount : 0;
+      var paid = r2(paidLinked + paidTick);
+      var outstanding = r2(Math.max(amount - paid, 0));
+      var overpaid = r2(Math.max(linkedSum - amount, 0));
+      var status;
+      if(amount <= 0) status = (e.paid || linked) ? "paid" : "unpaid";
+      else if(outstanding <= 0) status = "paid";
+      else if(paid > 0) status = "partial";
+      else status = "unpaid";
+
+      info[e.id] = {
+        amount: amount, linked: linked, paidBy: paidBy, paidLinked: paidLinked, paidTick: paidTick,
+        paid: paid, outstanding: outstanding, overpaid: overpaid, status: status,
+        moves: linkMoves[e.id] || []
+      };
+      t.total += amount;
+      t.paid += paid;
+      t.outstanding += outstanding;
+      t.paidTick += paidTick;
+      t.overpaid += overpaid;
+      if(status === "paid") t.paidCount++;
+      MOVE_ACCOUNTS.forEach(function(a){ t.byAccount[a.key] += paidBy[a.key]; });
+      if(overpaid > 0) overpaidList.push({ name: e.name || "(Tiada nama)", over: overpaid });
+    });
+    t.total = r2(t.total); t.paid = r2(t.paid); t.outstanding = r2(t.outstanding);
+    t.paidTick = r2(t.paidTick); t.overpaid = r2(t.overpaid);
+    MOVE_ACCOUNTS.forEach(function(a){ t.byAccount[a.key] = r2(t.byAccount[a.key]); });
+    return { info: info, totals: t, overpaidList: overpaidList };
+  }
+
+  function calcMonth(monthData){
+    var ex = calcExpenses(monthData);
+    var T = ex.totals;
     var income = Number(monthData.income) || 0;
 
-    // RHB holds reserved expenses only — the emergency fund is no longer kept here.
-    var rhbRequired = expensesReserved;
-    var remaining = income - rhbRequired;
+    // Each expense is budgeted out of income exactly once.
+    // The RHB reserve has to cover: what is still unpaid + what was paid out of
+    // RHB (linked RHB movements + paid ticks). The part of an expense paid from
+    // another account (e.g. Maybank) is NOT also reserved in RHB — that was
+    // the double count: it used to be taken off the Maybank allocation as an
+    // RHB reserve AND again as a Maybank outflow.
+    var paidFromRhb = r2(T.byAccount.rhb + T.paidTick);
+    var rhbRequired = r2(T.outstanding + paidFromRhb);
+    var remaining = r2(income - rhbRequired);
 
     var maybankOtherSpending, shortfall;
     if(remaining >= 0){
@@ -1332,114 +1674,77 @@
       shortfall = Math.abs(remaining);
     }
 
-    // RHB movement log: every ringgit moved in or out of RHB is logged by hand
-    // with a direction ("out" = withdrawn, "in" = topped back up). "in" entries
-    // offset "out" entries so the net figure reflects real movement either way.
-    var rhbWithdrawals = Array.isArray(monthData.rhbWithdrawals) ? monthData.rhbWithdrawals : [];
-    var expensesWithdrawn = 0; // net taken OUT of RHB
-    rhbWithdrawals.forEach(function(w){
-      var amt = Number(w.amount);
-      if(isNaN(amt)) amt = 0;
-      expensesWithdrawn += (w.direction === "in") ? -amt : amt; // "in" offsets withdrawals
+    // RHB movement log: every ringgit in/out of RHB (linked or not) moves the
+    // RHB balance exactly once.
+    var rhbNetOut = 0;
+    (monthData.rhbWithdrawals || []).forEach(function(w){
+      var amt = num(w.amount);
+      rhbNetOut += (w.direction === "in") ? -amt : amt;
     });
+    rhbNetOut = r2(rhbNetOut);
+    // Ticked (unlinked) expenses count as money leaving RHB; linked expenses
+    // are already in rhbNetOut through their movements.
+    var totalWithdrawn = r2(rhbNetOut + T.paidTick);
+    var computedRhbBalance = r2(rhbRequired - totalWithdrawn);
+    var expensesOverBy = computedRhbBalance < 0 ? Math.abs(computedRhbBalance) : 0;
 
-    // Ticking an expense as paid also counts as money leaving the Expenses
-    // pocket in RHB — on top of anything logged manually above — so the
-    // "still needed" figure drops automatically once an expense is settled.
-    // This headline total is NOT affected by linking below — it always
-    // reflects the full reserved amount for every paid expense.
-    var paidExpensesTotal = monthData.expenses.reduce(function(sum, e){
-      if(!e.paid) return sum;
-      var amt = Number(e.amount);
-      return sum + (isNaN(amt) ? 0 : amt);
-    }, 0);
-
-    // A withdrawal in the Pergerakan RHB log can optionally be linked to a
-    // specific expense (e.g. "sewa -RM193" linked to the "sewa" expense).
-    // When linked, that withdrawal IS the money that left RHB for that
-    // expense — so if the expense is also ticked paid, we must not ALSO
-    // subtract its full reserved amount again in the reconciliation below,
-    // or it gets double-counted. The headline paidExpensesTotal above stays
-    // untouched by this — only the movement-log reconciliation is adjusted.
-    var linkedExpenseIds = {};
-    rhbWithdrawals.forEach(function(w){
-      if(w.linkedExpenseId){
-        linkedExpenseIds[w.linkedExpenseId] = true;
-      }
-    });
-    var paidExpensesForReconcile = monthData.expenses.reduce(function(sum, e){
-      if(!e.paid) return sum;
-      if(linkedExpenseIds[e.id]) return sum; // already reflected via the linked withdrawal
-      var amt = Number(e.amount);
-      return sum + (isNaN(amt) ? 0 : amt);
-    }, 0);
-
-    var totalWithdrawn = expensesWithdrawn + paidExpensesForReconcile;
-    var expensesRemaining = expensesReserved - expensesWithdrawn - paidExpensesForReconcile;
-    var computedRhbBalance = expensesRemaining;
-    var expensesOverBy = expensesRemaining < 0 ? Math.abs(expensesRemaining) : 0;
-
-    // Headline "still needed" figures — driven ONLY by the paid ticks, not by
-    // whatever is logged in the Pergerakan RHB movement log. The movement log
-    // is a separate, more detailed reconciliation tool (see expensesRemaining
-    // above); it should never silently change what these headline numbers show.
-    // Total Needed in RHB = Expenses Reserved (still unpaid).
-    var expensesStillNeeded = expensesReserved - paidExpensesTotal;
-    var rhbStillNeededTotal = expensesStillNeeded;
-
-    // Optional reconciliation: compare the computed balance above against the
-    // actual balance shown in the bank app, to catch un-logged movements.
     var hasRhbBalanceEntry = typeof monthData.rhbCurrentBalance === "number" && !isNaN(monthData.rhbCurrentBalance);
     var rhbCurrentBalance = hasRhbBalanceEntry ? monthData.rhbCurrentBalance : null;
-    var rhbReconcileDiff = hasRhbBalanceEntry ? (rhbCurrentBalance - computedRhbBalance) : 0;
+    var rhbReconcileDiff = hasRhbBalanceEntry ? r2(rhbCurrentBalance - computedRhbBalance) : 0;
 
-    // Balance-based spending calc: user enters what's LEFT in Maybank right now,
-    // and we work backwards to estimate how much was actually spent. Any
-    // external income logged as extra suka2 money is added on top, so legit
-    // extra income doesn't look like an unexplained surplus.
-    var maybankExtraIncomeList = Array.isArray(monthData.maybankExtraIncome) ? monthData.maybankExtraIncome : [];
-    var maybankExtraIncome = maybankExtraIncomeList.reduce(function(sum, x){
-      var amt = Number(x.amount);
-      return sum + (isNaN(amt) ? 0 : amt);
-    }, 0);
-    var maybankAvailableAdjusted = maybankOtherSpending + maybankExtraIncome;
+    // Maybank
+    var maybankTotalIn = 0, maybankTotalOut = 0;
+    (monthData.maybankMovements || []).forEach(function(x){
+      var amt = num(x.amount);
+      if(x.direction === "out") maybankTotalOut += amt; else maybankTotalIn += amt;
+    });
+    maybankTotalIn = r2(maybankTotalIn);
+    maybankTotalOut = r2(maybankTotalOut);
+    var maybankNetMovement = r2(maybankTotalIn - maybankTotalOut);
+    // Baki Maybank Sepatutnya = Available (Awal) + Total Masuk - Total Keluar
+    var maybankExpectedBalance = r2(maybankOtherSpending + maybankNetMovement);
+    var maybankAvailableAdjusted = r2(maybankOtherSpending + maybankTotalIn);
     var hasBalanceEntry = typeof monthData.maybankCurrentBalance === "number" && !isNaN(monthData.maybankCurrentBalance);
     var maybankCurrentBalance = hasBalanceEntry ? monthData.maybankCurrentBalance : null;
-    var maybankSpentEstimate = 0;
-    var maybankSurplus = 0;
-
+    var maybankSpentEstimate = 0, maybankSurplus = 0;
     if(hasBalanceEntry){
-      var diff = maybankAvailableAdjusted - maybankCurrentBalance;
+      var diff = r2(maybankAvailableAdjusted - maybankCurrentBalance);
       if(diff >= 0){
-        maybankSpentEstimate = diff;
-        maybankSurplus = 0;
+        // expenses paid from Maybank are already counted under Expenses,
+        // so they are not counted again as "other" spending
+        maybankSpentEstimate = r2(Math.max(diff - T.byAccount.maybank, 0));
       } else {
-        // current balance is higher than what should be available — flag it, don't show negative spending
-        maybankSpentEstimate = 0;
         maybankSurplus = Math.abs(diff);
       }
     }
 
     return {
+      ex: ex,
       income: income,
-      expensesReserved: expensesReserved,
+      expensesReserved: T.total,          // total expenses, each counted once
+      expensesPaid: T.paid,
+      expensesStillNeeded: T.outstanding,
+      paidExpensesTotal: T.paid,
+      paidByAccount: T.byAccount,
+      paidTick: T.paidTick,
+      overpaidTotal: T.overpaid,
       rhbRequired: rhbRequired,
+      rhbStillNeededTotal: T.outstanding,
       remaining: remaining,
       maybankOtherSpending: maybankOtherSpending,
       shortfall: shortfall,
-      maybankExtraIncome: maybankExtraIncome,
+      maybankTotalIn: maybankTotalIn,
+      maybankTotalOut: maybankTotalOut,
+      maybankNetMovement: maybankNetMovement,
+      maybankExpectedBalance: maybankExpectedBalance,
+      maybankReconcileDiff: hasBalanceEntry ? r2(maybankCurrentBalance - maybankExpectedBalance) : 0,
       maybankAvailableAdjusted: maybankAvailableAdjusted,
       hasBalanceEntry: hasBalanceEntry,
       maybankCurrentBalance: maybankCurrentBalance,
       maybankSpentEstimate: maybankSpentEstimate,
       maybankSurplus: maybankSurplus,
-      paidExpensesTotal: paidExpensesTotal,
-      paidExpensesForReconcile: paidExpensesForReconcile,
-      expensesStillNeeded: expensesStillNeeded,
-      rhbStillNeededTotal: rhbStillNeededTotal,
-      expensesWithdrawn: expensesWithdrawn,
+      rhbNetOut: rhbNetOut,
       totalWithdrawn: totalWithdrawn,
-      expensesRemaining: expensesRemaining,
       computedRhbBalance: computedRhbBalance,
       expensesOverBy: expensesOverBy,
       hasRhbBalanceEntry: hasRhbBalanceEntry,
@@ -1447,6 +1752,179 @@
       rhbReconcileDiff: rhbReconcileDiff
     };
   }
+
+  function trackerTotals(entries){
+    var totalIn = 0, totalOut = 0;
+    entries.forEach(function(x){
+      var amt = num(x.amount);
+      if(x.direction === "out") totalOut += amt; else totalIn += amt;
+    });
+    return { totalIn: r2(totalIn), totalOut: r2(totalOut), net: r2(totalIn - totalOut) };
+  }
+
+  /* ============================================================
+     RECEIPTS — IndexedDB (images never go into localStorage)
+     Record: { key: "YYYY-MM|account|txId", month, account, txId, type,
+               data: ArrayBuffer, size, name, savedAt }
+     ============================================================ */
+  var Receipts = (function(){
+    var DB_NAME = "moneyTrackerReceipts", STORE = "receipts";
+    var dbPromise = null;
+    var keys = {}; // in-memory index of saved receipt keys
+    var ready = false;
+
+    function supported(){ try{ return !!window.indexedDB; }catch(e){ return false; } }
+
+    function open(){
+      if(dbPromise) return dbPromise;
+      dbPromise = new Promise(function(resolve, reject){
+        if(!supported()){ reject(new Error("IndexedDB tidak disokong dalam browser ini.")); return; }
+        var req;
+        try{ req = indexedDB.open(DB_NAME, 1); }catch(e){ reject(e); return; }
+        req.onupgradeneeded = function(){
+          var db = req.result;
+          if(!db.objectStoreNames.contains(STORE)){
+            var store = db.createObjectStore(STORE, { keyPath: "key" });
+            store.createIndex("month", "month", { unique: false });
+          }
+        };
+        req.onsuccess = function(){ resolve(req.result); };
+        req.onerror = function(){ reject(req.error || new Error("IndexedDB open failed")); };
+        req.onblocked = function(){ reject(new Error("IndexedDB blocked — tutup tab lain yang buka tracker ini.")); };
+      });
+      dbPromise.catch(function(){ dbPromise = null; });
+      return dbPromise;
+    }
+
+    function tx(mode, fn){
+      return open().then(function(db){
+        return new Promise(function(resolve, reject){
+          var t = db.transaction(STORE, mode);
+          var store = t.objectStore(STORE);
+          var result;
+          fn(store, function(r){ result = r; });
+          t.oncomplete = function(){ resolve(result); };
+          t.onerror = function(){ reject(t.error || new Error("IndexedDB error")); };
+          t.onabort = function(){ reject(t.error || new Error("IndexedDB aborted")); };
+        });
+      });
+    }
+
+    function makeKey(month, account, txId){ return month + "|" + account + "|" + txId; }
+
+    function init(){
+      return tx("readonly", function(store, done){
+        var req = store.openCursor();
+        var found = [];
+        req.onsuccess = function(){
+          var cur = req.result;
+          if(cur){ found.push(cur.key); cur.continue(); } else done(found);
+        };
+      }).then(function(found){
+        keys = {};
+        (found || []).forEach(function(k){ keys[k] = true; });
+        ready = true;
+      });
+    }
+
+    function readAsArrayBuffer(blob){
+      return new Promise(function(resolve, reject){
+        var fr = new FileReader();
+        fr.onload = function(){ resolve(fr.result); };
+        fr.onerror = function(){ reject(fr.error || new Error("Could not read file")); };
+        fr.readAsArrayBuffer(blob);
+      });
+    }
+
+    // Phone photos are large; scale to max 1600px JPEG so many receipts fit.
+    // If the browser can't decode the image, the original file is stored.
+    function compress(file){
+      return new Promise(function(resolve){
+        var url;
+        try{ url = URL.createObjectURL(file); }catch(e){ resolve(file); return; }
+        var img = new Image();
+        img.onload = function(){
+          try{
+            var max = 1600, w = img.naturalWidth, h = img.naturalHeight;
+            var s = Math.min(1, max / Math.max(w, h));
+            var c = document.createElement("canvas");
+            c.width = Math.max(1, Math.round(w * s));
+            c.height = Math.max(1, Math.round(h * s));
+            var ctx = c.getContext("2d");
+            ctx.fillStyle = "#fff";
+            ctx.fillRect(0, 0, c.width, c.height);
+            ctx.drawImage(img, 0, 0, c.width, c.height);
+            c.toBlob(function(b){
+              URL.revokeObjectURL(url);
+              resolve(b && b.size > 0 && b.size < file.size ? b : file);
+            }, "image/jpeg", 0.82);
+          }catch(e){ URL.revokeObjectURL(url); resolve(file); }
+        };
+        img.onerror = function(){ URL.revokeObjectURL(url); resolve(file); };
+        img.src = url;
+      });
+    }
+
+    function save(month, account, txId, file){
+      if(!file) return Promise.reject(new Error("Tiada fail dipilih."));
+      if(file.type && !/^image\//.test(file.type)) return Promise.reject(new Error("Sila pilih fail gambar."));
+      var key = makeKey(month, account, txId);
+      return compress(file).then(function(blob){
+        return readAsArrayBuffer(blob).then(function(buf){
+          var rec = {
+            key: key, month: month, account: account, txId: txId,
+            type: blob.type || file.type || "image/jpeg",
+            data: buf, size: buf.byteLength, name: file.name || "receipt",
+            savedAt: new Date().toISOString()
+          };
+          return tx("readwrite", function(store){ store.put(rec); });
+        });
+      }).then(function(){
+        keys[key] = true;
+        try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){}
+        return key;
+      });
+    }
+
+    function get(key){
+      return tx("readonly", function(store, done){
+        var req = store.get(key);
+        req.onsuccess = function(){ done(req.result || null); };
+      });
+    }
+
+    function remove(key){
+      if(ready && !keys[key]) return Promise.resolve();
+      return tx("readwrite", function(store){ store.delete(key); }).then(function(){ delete keys[key]; });
+    }
+
+    function removeMonth(month){
+      return tx("readwrite", function(store){
+        var req = store.index("month").openCursor(IDBKeyRange.only(month));
+        req.onsuccess = function(){
+          var cur = req.result;
+          if(cur){ cur.delete(); cur.continue(); }
+        };
+      }).then(function(){
+        Object.keys(keys).forEach(function(k){ if(k.indexOf(month + "|") === 0) delete keys[k]; });
+      });
+    }
+
+    function clearAll(){
+      return tx("readwrite", function(store){ store.clear(); }).then(function(){ keys = {}; });
+    }
+
+    function has(key){ return !!keys[key]; }
+    function countForMonth(month){
+      return Object.keys(keys).filter(function(k){ return k.indexOf(month + "|") === 0; }).length;
+    }
+
+    return {
+      init: init, save: save, get: get, remove: remove, removeMonth: removeMonth, clearAll: clearAll,
+      has: has, makeKey: makeKey, countForMonth: countForMonth,
+      isReady: function(){ return ready; }, supported: supported
+    };
+  })();
 
   /* ============================================================
      RENDER: MONTH TABS
@@ -1474,26 +1952,31 @@
     var list = document.getElementById("expenseList");
     var empty = document.getElementById("emptyExpenses");
     list.innerHTML = "";
-
-    if(monthData.expenses.length === 0){
-      empty.style.display = "block";
-    } else {
-      empty.style.display = "none";
-    }
+    empty.style.display = monthData.expenses.length === 0 ? "block" : "none";
 
     monthData.expenses.forEach(function(expense){
       var row = document.createElement("div");
-      row.className = "expense-row" + (expense.paid ? " is-paid" : "");
+      row.className = "expense-row";
+      row.setAttribute("data-exp-id", expense.id);
 
       var paidBtn = document.createElement("button");
       paidBtn.type = "button";
-      paidBtn.className = "paid-checkbox" + (expense.paid ? " checked" : "");
+      paidBtn.className = "paid-checkbox";
       paidBtn.setAttribute("aria-label", "Tandakan dah bayar");
-      paidBtn.textContent = expense.paid ? "✓" : "";
       paidBtn.addEventListener("click", function(){
+        var info = calcExpenses(monthData).info[expense.id];
+        if(info && info.linked){
+          openModal(
+            "Status ikut pergerakan yang di-link",
+            "\"" + (expense.name || "Expense ini") + "\" dah di-link ke pergerakan akaun, jadi status bayaran dikira dari pergerakan tu (" +
+              formatRM(info.paid) + " / " + formatRM(info.amount) + " dibayar).\n\nUntuk tukar, ubah jumlah pergerakan yang di-link atau buang link-nya.",
+            null,
+            { hideConfirm: true, cancelText: "OK" }
+          );
+          return;
+        }
         expense.paid = !expense.paid;
         saveState();
-        renderExpenseList(monthData);
         renderCalculations();
       });
 
@@ -1504,7 +1987,6 @@
       nameInput.addEventListener("input", function(){
         expense.name = nameInput.value;
         saveState();
-        // no need to re-render whole list, just re-render totals/summary
         renderCalculations();
       });
 
@@ -1537,46 +2019,107 @@
         var idx = monthObj.expenses.findIndex(function(e){ return e.id === expense.id; });
         if(idx > -1){
           monthObj.expenses.splice(idx, 1);
+          // unlink any movement that pointed at this expense (the movement itself stays)
+          MOVE_ACCOUNTS.forEach(function(a){
+            monthObj[a.listKey].forEach(function(m){ if(m.linkedExpenseId === expense.id) m.linkedExpenseId = null; });
+          });
           saveState();
           renderAll();
         }
       });
 
+      var status = document.createElement("div");
+      status.className = "expense-status";
+
       row.appendChild(paidBtn);
       row.appendChild(nameInput);
       row.appendChild(amountWrap);
       row.appendChild(delBtn);
+      row.appendChild(status);
       list.appendChild(row);
+    });
+  }
+
+  // Refresh paid ticks / status lines in place (keeps keyboard focus)
+  function updateExpenseStatuses(monthData, calc){
+    var info = calc.ex.info;
+    document.querySelectorAll("#expenseList .expense-row").forEach(function(row){
+      var i = info[row.getAttribute("data-exp-id")];
+      if(!i) return;
+      var box = row.querySelector(".paid-checkbox");
+      var st = row.querySelector(".expense-status");
+      row.classList.toggle("is-paid", i.status === "paid");
+      box.classList.toggle("checked", i.status === "paid");
+      box.classList.toggle("partial", i.status === "partial");
+      box.classList.toggle("linked", i.linked);
+      box.textContent = i.status === "paid" ? "✓" : (i.status === "partial" ? "–" : "");
+      box.title = i.linked ? "Status ikut pergerakan yang di-link" : "Tandakan dah bayar";
+
+      st.className = "expense-status" + (i.status === "paid" ? " st-paid" : (i.status === "partial" ? " st-partial" : ""));
+      st.innerHTML = "";
+      if(i.overpaid > 0){
+        var over = document.createElement("span");
+        over.className = "over";
+        over.textContent = "⚠️ Bayaran yang di-link melebihi expense sebanyak " + formatRM(i.overpaid) + " — lebihan tak dikira sebagai bayaran expense.";
+        st.appendChild(over);
+      }
     });
 
     var paidNote = document.getElementById("expensePaidNote");
     if(monthData.expenses.length === 0){
       paidNote.textContent = "";
     } else {
-      var paidCount = monthData.expenses.filter(function(e){ return e.paid; }).length;
-      var paidTotal = monthData.expenses.filter(function(e){ return e.paid; }).reduce(function(s, e){
-        var a = Number(e.amount);
-        return s + (isNaN(a) ? 0 : a);
-      }, 0);
-      paidNote.textContent = "✓ " + paidCount + " dari " + monthData.expenses.length + " dah dibayar — " + formatRM(paidTotal) + " ditolak dari baki RHB (Expenses) secara automatik.";
+      var T = calc.ex.totals;
+      paidNote.textContent = "✓ " + T.paidCount + "/" + monthData.expenses.length + " lunas · Dibayar " + formatRM(T.paid) + " · Belum dibayar " + formatRM(T.outstanding);
     }
   }
 
   /* ============================================================
-     RENDER: RHB WITHDRAWAL LIST
+     RENDER: MOVEMENT LISTS (RHB, Maybank, ASNB, TNG, ShopeePay)
+     One renderer for all logs; each row: name, direction, amount,
+     optional expense link, and receipt controls.
      ============================================================ */
-  function renderRhbWithdrawalList(monthData){
-    var list = document.getElementById("rhbWithdrawalList");
-    var empty = document.getElementById("emptyRhbWithdrawals");
+  function linkOptionText(exp, info){
+    var t = "🔗 " + (exp.name || "(Tiada nama)") + " — " + formatRM(exp.amount);
+    if(info && info.linked && info.outstanding > 0) t += " (baki " + formatRM(info.outstanding) + ")";
+    return t;
+  }
+
+  function fillLinkSelect(sel, monthData, info){
+    var current = sel.getAttribute("data-current") || "";
+    sel.innerHTML = "";
+    var noneOpt = document.createElement("option");
+    noneOpt.value = "";
+    noneOpt.textContent = "🔗 link ke expense";
+    sel.appendChild(noneOpt);
+    monthData.expenses.forEach(function(exp){
+      var o = document.createElement("option");
+      o.value = exp.id;
+      o.textContent = linkOptionText(exp, info[exp.id]);
+      sel.appendChild(o);
+    });
+    sel.value = current;
+  }
+
+  function refreshLinkSelects(monthData, calc){
+    document.querySelectorAll("select.link-select").forEach(function(sel){
+      if(document.activeElement === sel) return;
+      fillLinkSelect(sel, monthData, calc.ex.info);
+    });
+  }
+
+  function renderMovementList(monthData, accountKey){
+    var acct = moveAccount(accountKey);
+    var ui = MOVE_UI[accountKey];
+    var entries = monthData[acct.listKey];
+    var list = document.getElementById(ui.listId);
+    var empty = document.getElementById(ui.emptyId);
+    var monthKey = state.selectedMonth;
+    var info = calcExpenses(monthData).info;
     list.innerHTML = "";
+    empty.style.display = entries.length === 0 ? "block" : "none";
 
-    if(monthData.rhbWithdrawals.length === 0){
-      empty.style.display = "block";
-    } else {
-      empty.style.display = "none";
-    }
-
-    monthData.rhbWithdrawals.forEach(function(w){
+    entries.forEach(function(m){
       var row = document.createElement("div");
       row.className = "withdrawal-row";
 
@@ -1585,10 +2128,10 @@
 
       var nameInput = document.createElement("input");
       nameInput.type = "text";
-      nameInput.placeholder = "Untuk apa? (cth: Shopee suka2 / Top-up balik)";
-      nameInput.value = w.name;
+      nameInput.placeholder = " ";
+      nameInput.value = m.name;
       nameInput.addEventListener("input", function(){
-        w.name = nameInput.value;
+        m.name = nameInput.value;
         saveState();
         renderCalculations();
       });
@@ -1598,228 +2141,15 @@
       delBtn.setAttribute("aria-label", "Padam catatan");
       delBtn.textContent = "✕";
       delBtn.addEventListener("click", function(){
-        var monthObj = state.months[state.selectedMonth];
-        var idx = monthObj.rhbWithdrawals.findIndex(function(x){ return x.id === w.id; });
+        var monthObj = state.months[monthKey];
+        var idx = monthObj[acct.listKey].findIndex(function(x){ return x.id === m.id; });
         if(idx > -1){
-          monthObj.rhbWithdrawals.splice(idx, 1);
+          monthObj[acct.listKey].splice(idx, 1);
           saveState();
-          renderAll();
-        }
-      });
-
-      top.appendChild(nameInput);
-      top.appendChild(delBtn);
-
-      var bottom = document.createElement("div");
-      bottom.className = "wd-bottom";
-
-      // Direction select (RHB has a single Expenses pocket now)
-      var pocketSelect = document.createElement("select");
-      pocketSelect.className = "pocket-select dir-" + w.direction;
-
-      var options = [
-        { value: "out-expenses",  text: "➖ Tolak dari RHB" },
-        { value: "in-expenses",   text: "➕ Tambah ke RHB" }
-      ];
-      options.forEach(function(opt){
-        var o = document.createElement("option");
-        o.value = opt.value;
-        o.textContent = opt.text;
-        pocketSelect.appendChild(o);
-      });
-      pocketSelect.value = w.direction + "-" + w.pocket;
-      pocketSelect.addEventListener("change", function(){
-        var parts = pocketSelect.value.split("-");
-        w.direction = parts[0];
-        w.pocket = parts[1];
-        pocketSelect.className = "pocket-select dir-" + w.direction;
-        saveState();
-        renderCalculations();
-      });
-
-      var amountWrap = document.createElement("div");
-      amountWrap.className = "amount-wrap";
-      var amountLabel = document.createElement("span");
-      amountLabel.textContent = "RM";
-      var amountInput = document.createElement("input");
-      amountInput.type = "number";
-      amountInput.inputMode = "decimal";
-      amountInput.step = "0.01";
-      amountInput.min = "0";
-      amountInput.placeholder = "0.00";
-      amountInput.value = w.amount === 0 ? "" : w.amount;
-      amountInput.addEventListener("input", function(){
-        var val = parseFloat(amountInput.value);
-        w.amount = isNaN(val) ? 0 : val;
-        saveState();
-        renderCalculations();
-      });
-      amountWrap.appendChild(amountLabel);
-      amountWrap.appendChild(amountInput);
-
-      bottom.appendChild(pocketSelect);
-      bottom.appendChild(amountWrap);
-
-      // Optional: link this withdrawal to a specific expense so that ticking
-      // that expense "paid" doesn't ALSO subtract its full reserved amount
-      // again (which would double-count against the amount already logged here).
-      var linkRow = document.createElement("div");
-      linkRow.className = "wd-link-row";
-      linkRow.style.marginTop = "8px";
-
-      var linkSelect = document.createElement("select");
-      linkSelect.className = "pocket-select";
-
-      function buildLinkOptions(){
-        linkSelect.innerHTML = "";
-        var noneOpt = document.createElement("option");
-        noneOpt.value = "";
-        noneOpt.textContent = "🔗 Tak link ke expense tertentu";
-        linkSelect.appendChild(noneOpt);
-        monthData.expenses.forEach(function(exp){
-          var o = document.createElement("option");
-          o.value = exp.id;
-          o.textContent = "🔗 " + (exp.name || "(Tiada nama)") + " — " + formatRM(exp.amount);
-          linkSelect.appendChild(o);
-        });
-        linkSelect.value = w.linkedExpenseId || "";
-      }
-      buildLinkOptions();
-
-      linkSelect.addEventListener("change", function(){
-        w.linkedExpenseId = linkSelect.value || null;
-        saveState();
-        renderCalculations();
-      });
-
-      linkRow.appendChild(linkSelect);
-
-      row.appendChild(top);
-      row.appendChild(bottom);
-      row.appendChild(linkRow);
-      list.appendChild(row);
-    });
-  }
-
-  /* ============================================================
-     RENDER: EXTRA INCOME LIST (income luar untuk suka2)
-     ============================================================ */
-  function renderExtraIncomeList(monthData){
-    var list = document.getElementById("extraIncomeList");
-    var empty = document.getElementById("emptyExtraIncome");
-    list.innerHTML = "";
-
-    if(monthData.maybankExtraIncome.length === 0){
-      empty.style.display = "block";
-    } else {
-      empty.style.display = "none";
-    }
-
-    monthData.maybankExtraIncome.forEach(function(x){
-      var row = document.createElement("div");
-      row.className = "expense-row";
-
-      var nameInput = document.createElement("input");
-      nameInput.type = "text";
-      nameInput.placeholder = "Dari mana? (cth: Bonus kerja)";
-      nameInput.value = x.name;
-      nameInput.addEventListener("input", function(){
-        x.name = nameInput.value;
-        saveState();
-        renderCalculations();
-      });
-
-      var amountWrap = document.createElement("div");
-      amountWrap.className = "amount-wrap";
-      var amountLabel = document.createElement("span");
-      amountLabel.textContent = "RM";
-      var amountInput = document.createElement("input");
-      amountInput.type = "number";
-      amountInput.inputMode = "decimal";
-      amountInput.step = "0.01";
-      amountInput.min = "0";
-      amountInput.placeholder = "0.00";
-      amountInput.value = x.amount === 0 ? "" : x.amount;
-      amountInput.addEventListener("input", function(){
-        var val = parseFloat(amountInput.value);
-        x.amount = isNaN(val) ? 0 : val;
-        saveState();
-        renderCalculations();
-      });
-      amountWrap.appendChild(amountLabel);
-      amountWrap.appendChild(amountInput);
-
-      var delBtn = document.createElement("button");
-      delBtn.className = "del-btn";
-      delBtn.setAttribute("aria-label", "Padam income luar");
-      delBtn.textContent = "✕";
-      delBtn.addEventListener("click", function(){
-        var monthObj = state.months[state.selectedMonth];
-        var idx = monthObj.maybankExtraIncome.findIndex(function(e){ return e.id === x.id; });
-        if(idx > -1){
-          monthObj.maybankExtraIncome.splice(idx, 1);
-          saveState();
-          renderAll();
-        }
-      });
-
-      row.appendChild(nameInput);
-      row.appendChild(amountWrap);
-      row.appendChild(delBtn);
-      list.appendChild(row);
-    });
-  }
-
-  /* ============================================================
-     RENDER: TRACKER LISTS (ASNB / TNG) — manual masuk/keluar log,
-     purely for record-keeping, not fed into any other calculation.
-     ============================================================ */
-  function renderTrackerList(monthData, opts){
-    var entries = monthData[opts.entriesKey];
-    var list = document.getElementById(opts.listId);
-    var empty = document.getElementById(opts.emptyId);
-    list.innerHTML = "";
-
-    if(entries.length === 0){
-      empty.style.display = "block";
-    } else {
-      empty.style.display = "none";
-    }
-
-    var totalIn = 0, totalOut = 0;
-
-    entries.forEach(function(x){
-      var amt = Number(x.amount);
-      if(isNaN(amt)) amt = 0;
-      if(x.direction === "out") totalOut += amt; else totalIn += amt;
-
-      var row = document.createElement("div");
-      row.className = "withdrawal-row";
-
-      var top = document.createElement("div");
-      top.className = "wd-top";
-
-      var nameInput = document.createElement("input");
-      nameInput.type = "text";
-      nameInput.placeholder = opts.namePlaceholder;
-      nameInput.value = x.name;
-      nameInput.addEventListener("input", function(){
-        x.name = nameInput.value;
-        saveState();
-        renderTrackerTotals(monthData, opts);
-      });
-
-      var delBtn = document.createElement("button");
-      delBtn.className = "del-btn";
-      delBtn.setAttribute("aria-label", "Padam catatan");
-      delBtn.textContent = "✕";
-      delBtn.addEventListener("click", function(){
-        var monthObj = state.months[state.selectedMonth];
-        var idx = monthObj[opts.entriesKey].findIndex(function(e){ return e.id === x.id; });
-        if(idx > -1){
-          monthObj[opts.entriesKey].splice(idx, 1);
-          saveState();
-          renderTrackerList(monthObj, opts);
+          // the transaction is gone, so its receipt goes too
+          Receipts.remove(Receipts.makeKey(monthKey, accountKey, m.id)).catch(function(err){ console.warn(err); });
+          renderMovementList(monthObj, accountKey);
+          renderCalculations();
         }
       });
 
@@ -1830,21 +2160,19 @@
       bottom.className = "wd-bottom";
 
       var dirSelect = document.createElement("select");
-      dirSelect.className = "pocket-select dir-" + x.direction;
-      var optIn = document.createElement("option");
-      optIn.value = "in";
-      optIn.textContent = "⬆️ Masuk";
-      var optOut = document.createElement("option");
-      optOut.value = "out";
-      optOut.textContent = "⬇️ Keluar";
-      dirSelect.appendChild(optIn);
-      dirSelect.appendChild(optOut);
-      dirSelect.value = x.direction;
+      dirSelect.className = "pocket-select dir-" + m.direction;
+      ui.dirOptions.forEach(function(opt){
+        var o = document.createElement("option");
+        o.value = opt.value;
+        o.textContent = opt.text;
+        dirSelect.appendChild(o);
+      });
+      dirSelect.value = m.direction;
       dirSelect.addEventListener("change", function(){
-        x.direction = dirSelect.value;
-        dirSelect.className = "pocket-select dir-" + x.direction;
+        m.direction = dirSelect.value;
+        dirSelect.className = "pocket-select dir-" + m.direction;
         saveState();
-        renderTrackerTotals(monthData, opts);
+        renderCalculations();
       });
 
       var amountWrap = document.createElement("div");
@@ -1857,12 +2185,12 @@
       amountInput.step = "0.01";
       amountInput.min = "0";
       amountInput.placeholder = "0.00";
-      amountInput.value = x.amount === 0 ? "" : x.amount;
+      amountInput.value = m.amount === 0 ? "" : m.amount;
       amountInput.addEventListener("input", function(){
         var val = parseFloat(amountInput.value);
-        x.amount = isNaN(val) ? 0 : val;
+        m.amount = isNaN(val) ? 0 : val;
         saveState();
-        renderTrackerTotals(monthData, opts);
+        renderCalculations();
       });
       amountWrap.appendChild(amountLabel);
       amountWrap.appendChild(amountInput);
@@ -1870,70 +2198,177 @@
       bottom.appendChild(dirSelect);
       bottom.appendChild(amountWrap);
 
+      // Link row: optional link to an expense + receipt controls
+      var linkRow = document.createElement("div");
+      linkRow.className = "wd-link-row";
+
+      if(!ui.noLink){
+      var linkSelect = document.createElement("select");
+      linkSelect.className = "pocket-select link-select";
+      linkSelect.setAttribute("data-current", m.linkedExpenseId || "");
+      fillLinkSelect(linkSelect, monthData, info);
+      linkSelect.addEventListener("change", function(){
+        m.linkedExpenseId = linkSelect.value || null;
+        linkSelect.setAttribute("data-current", m.linkedExpenseId || "");
+        saveState();
+        renderCalculations();
+        if(m.linkedExpenseId){
+          var i = calcExpenses(monthData).info[m.linkedExpenseId];
+          if(i && i.overpaid > 0){
+            openModal(
+              "⚠️ Bayaran melebihi expense",
+              "Jumlah pergerakan yang di-link ke expense ini dah melebihi amaun expense sebanyak " + formatRM(i.overpaid) +
+                ".\n\nExpense hanya dikira " + formatRM(i.amount) + " — lebihan tak dikira sebagai bayaran expense, tapi baki akaun masih ikut pergerakan sebenar.",
+              null,
+              { hideConfirm: true, cancelText: "OK" }
+            );
+          }
+        }
+      });
+      linkRow.appendChild(linkSelect);
+      }
+
+      var receiptCtrl = document.createElement("div");
+      receiptCtrl.className = "receipt-ctrl";
+      receiptCtrl.setAttribute("data-month", monthKey);
+      receiptCtrl.setAttribute("data-account", accountKey);
+      receiptCtrl.setAttribute("data-tx", m.id);
+      fillReceiptControl(receiptCtrl);
+      linkRow.appendChild(receiptCtrl);
+
       row.appendChild(top);
       row.appendChild(bottom);
+      row.appendChild(linkRow);
       list.appendChild(row);
     });
-
-    renderTrackerTotals(monthData, opts);
   }
 
-  function renderTrackerTotals(monthData, opts){
-    var entries = monthData[opts.entriesKey];
-    var totalIn = 0, totalOut = 0;
-    entries.forEach(function(x){
-      var amt = Number(x.amount);
-      if(isNaN(amt)) amt = 0;
-      if(x.direction === "out") totalOut += amt; else totalIn += amt;
+  /* ============================================================
+     RECEIPT CONTROLS + REVIEW POPUP
+     ============================================================ */
+  function findTx(monthKey, accountKey, txId){
+    var acct = moveAccount(accountKey);
+    var mo = state.months[monthKey];
+    if(!acct || !mo) return null;
+    return mo[acct.listKey].find(function(x){ return x.id === txId; }) || null;
+  }
+
+  function showError(title, err){
+    openModal(title, (err && err.message) ? err.message : String(err || "Ralat tidak diketahui."), null, { hideConfirm: true, cancelText: "OK" });
+  }
+
+  function fillReceiptControl(ctrl){
+    var monthKey = ctrl.getAttribute("data-month");
+    var accountKey = ctrl.getAttribute("data-account");
+    var txId = ctrl.getAttribute("data-tx");
+    var key = Receipts.makeKey(monthKey, accountKey, txId);
+    ctrl.innerHTML = "";
+
+    if(Receipts.has(key)){
+      var chip = document.createElement("span");
+      chip.className = "receipt-chip";
+      chip.textContent = "✓ Receipt Saved";
+      var reviewBtn = document.createElement("button");
+      reviewBtn.type = "button";
+      reviewBtn.className = "receipt-btn review";
+      reviewBtn.textContent = "Review Receipt";
+      reviewBtn.addEventListener("click", function(){ openReceiptModal(monthKey, accountKey, txId); });
+      ctrl.appendChild(chip);
+      ctrl.appendChild(reviewBtn);
+      return;
+    }
+
+    // <label> wrapping a file input: on phones this offers camera OR gallery
+    var label = document.createElement("label");
+    label.className = "receipt-btn";
+    label.appendChild(document.createTextNode("📷 Snap Receipt"));
+    var input = document.createElement("input");
+    input.type = "file";
+    input.accept = "image/*";
+    input.className = "receipt-file";
+    input.setAttribute("aria-label", "Snap Receipt");
+    input.addEventListener("change", function(){
+      var file = input.files && input.files[0];
+      if(!file) return;
+      label.classList.add("busy");
+      label.firstChild.textContent = "Menyimpan…";
+      Receipts.save(monthKey, accountKey, txId, file).then(function(){
+        showSaved();
+        fillReceiptControl(ctrl);
+      }).catch(function(err){
+        fillReceiptControl(ctrl);
+        showError("Resit tak dapat disimpan", err);
+      });
     });
-    document.getElementById(opts.totalInId).textContent = formatRM(totalIn);
-    document.getElementById(opts.totalOutId).textContent = formatRM(totalOut);
-    document.getElementById(opts.netId).textContent = formatRM(totalIn - totalOut);
-    // tracker balances can feed the final Total Account Balances card
-    renderAccountTotals();
+    label.appendChild(input);
+    ctrl.appendChild(label);
   }
 
-  var ASNB_OPTS = {
-    entriesKey: "asnbEntries",
-    listId: "asnbList",
-    emptyId: "emptyAsnb",
-    totalInId: "asnbTotalIn",
-    totalOutId: "asnbTotalOut",
-    netId: "asnbNetTotal",
-    namePlaceholder: "Cth: Simpanan bulanan / Dividen"
-  };
+  function refreshReceiptControls(){
+    document.querySelectorAll(".receipt-ctrl").forEach(fillReceiptControl);
+  }
 
-  var TNG_OPTS = {
-    entriesKey: "tngEntries",
-    listId: "tngList",
-    emptyId: "emptyTng",
-    totalInId: "tngTotalIn",
-    totalOutId: "tngTotalOut",
-    netId: "tngNetTotal",
-    namePlaceholder: "Cth: Reload / Toll / Parking"
-  };
+  var receiptView = { key: null, url: null, month: null, account: null, tx: null };
 
-  var SP_OPTS = {
-    entriesKey: "spEntries",
-    listId: "spList",
-    emptyId: "emptySp",
-    totalInId: "spTotalIn",
-    totalOutId: "spTotalOut",
-    netId: "spNetTotal",
-    namePlaceholder: "Cth: Simpanan kecemasan / Withdraw"
-  };
+  function loadReceiptImage(){
+    var img = document.getElementById("receiptImg");
+    var msg = document.getElementById("receiptImgMsg");
+    if(receiptView.url){ URL.revokeObjectURL(receiptView.url); receiptView.url = null; }
+    img.style.display = "none";
+    img.removeAttribute("src");
+    msg.style.display = "block";
+    msg.textContent = "Memuatkan…";
+    var key = receiptView.key;
+    Receipts.get(key).then(function(rec){
+      if(receiptView.key !== key) return;
+      if(!rec){ msg.textContent = "Resit tidak dijumpai."; return; }
+      var blob = new Blob([rec.data], { type: rec.type || "image/jpeg" });
+      receiptView.url = URL.createObjectURL(blob);
+      img.onload = function(){ msg.style.display = "none"; img.style.display = "block"; };
+      img.onerror = function(){ msg.textContent = "Format gambar ini tak dapat dipaparkan oleh browser (resit masih disimpan)."; };
+      img.src = receiptView.url;
+      var saved = new Date(rec.savedAt);
+      document.getElementById("receiptMeta").textContent = receiptView.metaText +
+        "\nDisimpan: " + (isNaN(saved) ? "-" : saved.toLocaleString("en-MY")) + " · " + Math.round(rec.size / 1024) + " KB";
+    }).catch(function(err){ msg.textContent = "Ralat: " + (err && err.message ? err.message : err); });
+  }
+
+  function openReceiptModal(monthKey, accountKey, txId){
+    var acct = moveAccount(accountKey);
+    var t = findTx(monthKey, accountKey, txId);
+    receiptView.key = Receipts.makeKey(monthKey, accountKey, txId);
+    receiptView.month = monthKey; receiptView.account = accountKey; receiptView.tx = txId;
+    receiptView.metaText = acct.name + " · " + ((t && t.name) || "(Tiada nama)") +
+      (t ? " · " + (t.direction === "out" ? "Keluar " : "Masuk ") + formatRM(t.amount) : "") + " · " + monthMeta(monthKey).label;
+    document.getElementById("receiptTitle").textContent = "🧾 Receipt";
+    document.getElementById("receiptMeta").textContent = receiptView.metaText;
+    var del = document.getElementById("receiptDeleteBtn");
+    del.classList.remove("armed");
+    del.textContent = "🗑️ Delete";
+    document.getElementById("receiptOverlay").classList.add("show");
+    loadReceiptImage();
+  }
+
+  function closeReceiptModal(){
+    document.getElementById("receiptOverlay").classList.remove("show");
+    if(receiptView.url){ URL.revokeObjectURL(receiptView.url); receiptView.url = null; }
+    var img = document.getElementById("receiptImg");
+    img.removeAttribute("src");
+    receiptView.key = null;
+  }
 
   /* ============================================================
      RENDER: CALCULATIONS (everything derived)
      ============================================================ */
   function renderCalculations(){
     var monthData = state.months[state.selectedMonth];
-    var monthMeta = MONTHS.find(function(m){ return m.key === state.selectedMonth; });
+    var monthMetaNow = currentMeta();
     var calc = calcMonth(monthData);
 
-    // header + summary titles
-    document.getElementById("monthSubtitle").textContent = monthMeta.label;
-    document.getElementById("summaryTitle").textContent = monthMeta.label;
+    document.getElementById("monthSubtitle").textContent = monthMetaNow.label;
+    document.getElementById("summaryTitle").textContent = monthMetaNow.label;
+    document.getElementById("excelMonthLabel").textContent = monthMetaNow.short;
+    document.getElementById("deleteMonthLabel").textContent = monthMetaNow.short;
 
     // top summary card
     document.getElementById("sumIncome").textContent = formatRM(calc.income);
@@ -1951,36 +2386,37 @@
       sumMaybankWrap.classList.add("positive");
     }
 
-    // expense total + reserve banner (shows what's still needed, i.e. unpaid, regardless of the RHB movement log below)
+    // expense total (each expense counted once) + what's still unpaid
     document.getElementById("expenseTotal").textContent = formatRM(calc.expensesReserved);
     var stillNeeded = Math.max(calc.expensesStillNeeded, 0);
     document.getElementById("reserveBanner").textContent =
       "🔴 Need " + formatRM(stillNeeded) + " in RHB for Unpaid/Unreleased Expenses";
+    updateExpenseStatuses(monthData, calc);
 
-    // RHB section — headline "still needed" figures driven ONLY by paid ticks,
-    // not by the Pergerakan RHB movement log (that log has its own reconciliation
-    // block further down: rhbComputedBalance).
     document.getElementById("rhbExpensesReserved").textContent = formatRM(Math.max(calc.expensesStillNeeded, 0));
     document.getElementById("rhbTotal").textContent = formatRM(Math.max(calc.rhbStillNeededTotal, 0));
     renderRhbWithdrawalSummary(calc);
 
-    // Maybank section — "Available (Awal)" reference + shortfall warning
-    var availableRefRow = document.getElementById("maybankAvailableRefRow");
     var shortfallBanner = document.getElementById("shortfallBanner");
-    var shortfallAmountEl = document.getElementById("shortfallAmount");
-
-    availableRefRow.classList.remove("positive-text", "zero-text");
-
     if(calc.shortfall > 0){
       shortfallBanner.style.display = "block";
-      shortfallAmountEl.textContent = "⚠️ Short by " + formatRM(calc.shortfall);
+      document.getElementById("shortfallAmount").textContent = "⚠️ Short by " + formatRM(calc.shortfall);
     } else {
       shortfallBanner.style.display = "none";
     }
 
-    // Maybank balance-based spending section
     renderMaybankBalanceSection(calc);
 
+    [["asnbEntries", "asnbTotalIn", "asnbTotalOut", "asnbNetTotal"],
+     ["tngEntries", "tngTotalIn", "tngTotalOut", "tngNetTotal"],
+     ["spEntries", "spTotalIn", "spTotalOut", "spNetTotal"]].forEach(function(cfg){
+      var t = trackerTotals(monthData[cfg[0]]);
+      document.getElementById(cfg[1]).textContent = formatRM(t.totalIn);
+      document.getElementById(cfg[2]).textContent = formatRM(t.totalOut);
+      document.getElementById(cfg[3]).textContent = formatRM(t.net);
+    });
+
+    refreshLinkSelects(monthData, calc);
     renderOverallSummary();
     renderAccountTotals();
   }
@@ -1993,40 +2429,31 @@
     document.getElementById("rhbComputedBalance").textContent = formatRM(calc.computedRhbBalance);
 
     var expOverBanner = document.getElementById("rhbExpensesOverBanner");
-    var expOverAmountEl = document.getElementById("rhbExpensesOverAmount");
     if(calc.expensesOverBy > 0){
       expOverBanner.style.display = "block";
-      expOverAmountEl.textContent = "⚠️ Expenses Reserved lebih guna " + formatRM(calc.expensesOverBy);
+      document.getElementById("rhbExpensesOverAmount").textContent = "⚠️ Expenses Reserved lebih guna " + formatRM(calc.expensesOverBy);
     } else {
       expOverBanner.style.display = "none";
     }
 
-    // Reconciliation against the manually-entered bank balance
     var reconcileRow = document.getElementById("rhbReconcileRow");
     var reconcileLabel = document.getElementById("rhbReconcileLabel");
     var reconcileValue = document.getElementById("rhbReconcileValue");
-
     if(!calc.hasRhbBalanceEntry){
       reconcileRow.style.display = "none";
       return;
     }
-
     reconcileRow.style.display = "flex";
     var diff = calc.rhbReconcileDiff;
-
     if(Math.abs(diff) < 0.01){
       reconcileLabel.textContent = "✅ Padan dengan catatan";
       reconcileValue.textContent = formatRM(calc.computedRhbBalance);
       reconcileValue.style.color = "var(--green)";
     } else if(diff < 0){
-      // bank balance is lower than what the log says it should be —
-      // some movement likely wasn't logged
-      reconcileLabel.textContent = "⚠️ Kurang dari catatan (belum dicatat)";
+      reconcileLabel.textContent = "⚠️ Kurang dari catatan";
       reconcileValue.textContent = "-" + formatRM(Math.abs(diff));
       reconcileValue.style.color = "var(--red)";
     } else {
-      // bank balance is higher than expected — maybe an entry was wrongly
-      // logged, or extra money was topped up into RHB
       reconcileLabel.textContent = "ℹ️ Lebih dari catatan";
       reconcileValue.textContent = "+" + formatRM(diff);
       reconcileValue.style.color = "var(--amber)";
@@ -2034,36 +2461,44 @@
   }
 
   /* ============================================================
-     RENDER: MAYBANK — Baki Semasa (large display)
+     RENDER: MAYBANK
      ============================================================ */
   function renderMaybankBalanceSection(calc){
     document.getElementById("maybankAvailableRef").textContent = formatRM(calc.maybankOtherSpending);
+    document.getElementById("maybankTotalIn").textContent = formatRM(calc.maybankTotalIn);
+    document.getElementById("maybankTotalOut").textContent = formatRM(calc.maybankTotalOut);
+    var netEl = document.getElementById("maybankNetMovement");
+    netEl.textContent = (calc.maybankNetMovement > 0 ? "+" : "") + formatRM(calc.maybankNetMovement);
+    netEl.style.color = calc.maybankNetMovement > 0 ? "var(--green)" : (calc.maybankNetMovement < 0 ? "var(--red)" : "");
+    document.getElementById("maybankExpectedBalance").textContent = formatRM(calc.maybankExpectedBalance);
 
-    var extraIncomeRow = document.getElementById("maybankExtraIncomeRow");
-    var extraIncomeValueEl = document.getElementById("maybankExtraIncomeValue");
-    var adjustedRow = document.getElementById("maybankAdjustedRow");
-    var adjustedValueEl = document.getElementById("maybankAdjustedValue");
-
-    if(calc.maybankExtraIncome > 0){
-      extraIncomeRow.style.display = "flex";
-      extraIncomeValueEl.textContent = "+ " + formatRM(calc.maybankExtraIncome);
+    var mbReconcileRow = document.getElementById("maybankReconcileRow");
+    var mbReconcileLabel = document.getElementById("maybankReconcileLabel");
+    var mbReconcileValue = document.getElementById("maybankReconcileValue");
+    if(!calc.hasBalanceEntry){
+      mbReconcileRow.style.display = "none";
     } else {
-      extraIncomeRow.style.display = "none";
-    }
-
-    if(calc.maybankExtraIncome > 0){
-      adjustedRow.style.display = "flex";
-      adjustedValueEl.textContent = formatRM(calc.maybankAvailableAdjusted);
-    } else {
-      adjustedRow.style.display = "none";
+      mbReconcileRow.style.display = "flex";
+      var mbDiff = calc.maybankReconcileDiff;
+      if(Math.abs(mbDiff) < 0.01){
+        mbReconcileLabel.textContent = "✅ Padan dengan catatan";
+        mbReconcileValue.textContent = formatRM(calc.maybankExpectedBalance);
+        mbReconcileValue.style.color = "var(--green)";
+      } else if(mbDiff < 0){
+        mbReconcileLabel.textContent = "⚠️ Kurang dari catatan";
+        mbReconcileValue.textContent = "-" + formatRM(Math.abs(mbDiff));
+        mbReconcileValue.style.color = "var(--red)";
+      } else {
+        mbReconcileLabel.textContent = "ℹ️ Lebih dari catatan";
+        mbReconcileValue.textContent = "+" + formatRM(mbDiff);
+        mbReconcileValue.style.color = "var(--amber)";
+      }
     }
 
     var bigResult = document.getElementById("maybankBalanceBig");
     var bigNote = document.getElementById("maybankBalanceBigNote");
     var spentRow = document.getElementById("maybankSpentRow");
-    var spentValueEl = document.getElementById("maybankSpentValue");
     var surplusBanner = document.getElementById("maybankSurplusBanner");
-    var surplusAmountEl = document.getElementById("maybankSurplusAmount");
     var emptyHint = document.getElementById("maybankEmptyHint");
     var resultBlockWrap = document.getElementById("maybankBalanceResultBlock");
 
@@ -2074,30 +2509,27 @@
       surplusBanner.style.display = "none";
       return;
     }
-
     emptyHint.style.display = "none";
     resultBlockWrap.style.display = "block";
     spentRow.style.display = "flex";
 
     bigResult.classList.remove("positive", "zero", "negative");
-
     if(calc.maybankCurrentBalance <= 0){
       bigResult.textContent = formatRM(0);
       bigResult.classList.add(calc.maybankCurrentBalance < 0 ? "negative" : "zero");
       bigNote.textContent = calc.maybankCurrentBalance < 0
         ? "Baki negatif — semak semula akaun Maybank."
-        : "Tiada baki lagi untuk berbelanja bulan ni.";
+        : "Tiada baki lagi untuk berbelanja.";
     } else {
       bigResult.textContent = formatRM(calc.maybankCurrentBalance);
       bigResult.classList.add("positive");
-      bigNote.textContent = "Ini baki sebenar yang tinggal untuk berbelanja bulan ni.";
+      bigNote.textContent = "";
     }
-
-    spentValueEl.textContent = formatRM(calc.maybankSpentEstimate);
+    document.getElementById("maybankSpentValue").textContent = formatRM(calc.maybankSpentEstimate);
 
     if(calc.maybankSurplus > 0){
       surplusBanner.style.display = "block";
-      surplusAmountEl.textContent = "ℹ️ Baki lebih " + formatRM(calc.maybankSurplus);
+      document.getElementById("maybankSurplusAmount").textContent = "ℹ️ Baki lebih " + formatRM(calc.maybankSurplus);
     } else {
       surplusBanner.style.display = "none";
     }
@@ -2107,22 +2539,25 @@
      RENDER: OVERALL SUMMARY
      ============================================================ */
   function renderOverallSummary(){
-    var totals = {
-      income: 0, expensesReserved: 0, rhbRequired: 0, maybankOtherSpending: 0,
-      maybankSpentEstimate: 0
-    };
-
+    var totals = { income: 0, expenses: 0, paid: 0, outstanding: 0, rhbRequired: 0, maybankOtherSpending: 0, maybankSpentEstimate: 0 };
     MONTHS.forEach(function(m){
       var calc = calcMonth(state.months[m.key]);
       totals.income += calc.income;
-      totals.expensesReserved += calc.expensesReserved;
+      totals.expenses += calc.expensesReserved;
+      totals.paid += calc.expensesPaid;
+      totals.outstanding += calc.expensesStillNeeded;
       totals.rhbRequired += calc.rhbRequired;
       totals.maybankOtherSpending += calc.maybankOtherSpending;
       totals.maybankSpentEstimate += calc.maybankSpentEstimate;
     });
-
+    if(MONTHS.length){
+      document.getElementById("overallTitle").textContent =
+        "📊 Overall Summary (" + MONTHS[0].short + " – " + MONTHS[MONTHS.length - 1].short + ")";
+    }
     document.getElementById("ovIncome").textContent = formatRM(totals.income);
-    document.getElementById("ovExpenses").textContent = formatRM(totals.expensesReserved);
+    document.getElementById("ovExpenses").textContent = formatRM(totals.expenses);
+    document.getElementById("ovPaid").textContent = formatRM(totals.paid);
+    document.getElementById("ovOutstanding").textContent = formatRM(totals.outstanding);
     document.getElementById("ovRhb").textContent = formatRM(totals.rhbRequired);
     document.getElementById("ovMaybank").textContent = formatRM(totals.maybankOtherSpending);
     document.getElementById("ovMaybankSpent").textContent = formatRM(totals.maybankSpentEstimate);
@@ -2133,13 +2568,12 @@
      For each account, as of the selected month:
        1. the actual balance entered for this month, else
        2. the latest actual balance entered in an earlier month, else
-       3. the balance worked out from this month's records — only where the
-          existing app already treats that as a balance (RHB "Baki RHB
-          Sepatutnya", ASNB/TNG/ShopeePay "Baki (ikut catatan)") and there is
+       3. the balance worked out from this month's records (RHB "Baki RHB
+          Sepatutnya", ASNB/TNG/ShopeePay "Baki (ikut catatan)") when there is
           at least one record; Maybank has no record-based balance, else
        4. "not entered" — never silently counted as RM0.00.
-     Only account balances are summed, so income, transfers between
-     accounts and individual transactions are never double-counted.
+     Only account balances are summed, so income, transfers and linked
+     expense payments are never double-counted.
      ============================================================ */
   var ACCOUNTS = [
     { key: "rhb",     name: "RHB",              color: "var(--blue)",   balanceKey: "rhbCurrentBalance",     available: false },
@@ -2151,36 +2585,23 @@
 
   function hasNumber(v){ return typeof v === "number" && !isNaN(v); }
 
-  function trackerNet(entries){
-    return entries.reduce(function(sum, x){
-      var amt = Number(x.amount);
-      if(isNaN(amt)) amt = 0;
-      return sum + (x.direction === "out" ? -amt : amt);
-    }, 0);
-  }
-
-  function resolveAccountBalance(acct){
-    var idx = MONTHS.findIndex(function(m){ return m.key === state.selectedMonth; });
+  function resolveAccountBalance(acct, monthKey){
+    monthKey = monthKey || state.selectedMonth;
+    var idx = MONTHS.findIndex(function(m){ return m.key === monthKey; });
     for(var i = idx; i >= 0; i--){
       var v = state.months[MONTHS[i].key][acct.balanceKey];
       if(hasNumber(v)){
-        return {
-          value: v,
-          source: i === idx ? "Baki sebenar" : "Baki sebenar terkini · " + MONTHS[i].short
-        };
+        return { value: v, source: i === idx ? "Baki sebenar" : "Baki sebenar terkini · " + MONTHS[i].short };
       }
     }
-
-    var monthData = state.months[state.selectedMonth];
+    var monthData = state.months[monthKey];
     if(acct.key === "rhb"){
       if(monthData.expenses.length > 0 || monthData.rhbWithdrawals.length > 0){
-        return { value: calcMonth(monthData).computedRhbBalance, source: "Ikut catatan (Baki RHB Sepatutnya)" };
+        return { value: calcMonth(monthData).computedRhbBalance, source: "Ikut catatan" };
       }
     } else if(acct.entriesKey){
       var entries = monthData[acct.entriesKey];
-      if(entries.length > 0){
-        return { value: trackerNet(entries), source: "Ikut catatan bulan ni" };
-      }
+      if(entries.length > 0) return { value: trackerTotals(entries).net, source: "Ikut catatan" };
     }
     return null;
   }
@@ -2188,8 +2609,7 @@
   function renderAccountTotals(){
     var list = document.getElementById("accountBalanceList");
     if(!list) return;
-    var meta = MONTHS.find(function(m){ return m.key === state.selectedMonth; });
-    document.getElementById("totalsMonthLabel").textContent = meta ? meta.short : "";
+    document.getElementById("totalsMonthLabel").textContent = currentMeta().short;
 
     var totalAll = 0, totalAvailable = 0;
     var missingAll = [], missingAvailable = [];
@@ -2207,7 +2627,6 @@
 
       var row = document.createElement("div");
       row.className = "acct-row";
-
       var nameEl = document.createElement("div");
       nameEl.className = "acct-name";
       var dot = document.createElement("span");
@@ -2221,7 +2640,6 @@
         badge.textContent = "Available";
         nameEl.appendChild(badge);
       }
-
       var right = document.createElement("div");
       right.className = "acct-right";
       var valEl = document.createElement("div");
@@ -2234,7 +2652,6 @@
         srcEl.textContent = res.source;
         right.appendChild(srcEl);
       }
-
       row.appendChild(nameEl);
       row.appendChild(right);
       list.appendChild(row);
@@ -2246,69 +2663,389 @@
     var warn = document.getElementById("totalsWarning");
     if(missingAll.length){
       warn.style.display = "block";
-      warn.textContent = "* Total belum lengkap — baki untuk " + missingAll.join(", ") +
-        " belum dimasukkan, jadi tak dikira dalam total. Masukkan baki sebenar dalam section masing-masing.";
+      warn.textContent = "* Belum lengkap — baki " + missingAll.join(", ") + " belum dimasukkan.";
     } else {
       warn.style.display = "none";
     }
   }
 
   /* ============================================================
-     RENDER: INPUT FIELDS (income / balances) — sync without losing focus
+     RENDER: INPUT FIELDS (income / balances)
      ============================================================ */
   function renderInputs(){
     var monthData = state.months[state.selectedMonth];
-    var incomeInput = document.getElementById("incomeInput");
-    var spBalanceInput = document.getElementById("spBalanceInput");
-    var rhbBalanceInput = document.getElementById("rhbBalanceInput");
-    var maybankBalanceInput = document.getElementById("maybankBalanceInput");
-    var asnbBalanceInput = document.getElementById("asnbBalanceInput");
-    var tngBalanceInput = document.getElementById("tngBalanceInput");
-
-    incomeInput.value = monthData.income === 0 ? "" : monthData.income;
-    spBalanceInput.value = (monthData.spCurrentBalance === null || monthData.spCurrentBalance === undefined) ? "" : monthData.spCurrentBalance;
-    rhbBalanceInput.value = (monthData.rhbCurrentBalance === null || monthData.rhbCurrentBalance === undefined) ? "" : monthData.rhbCurrentBalance;
-    maybankBalanceInput.value = (monthData.maybankCurrentBalance === null || monthData.maybankCurrentBalance === undefined) ? "" : monthData.maybankCurrentBalance;
-    asnbBalanceInput.value = (monthData.asnbCurrentBalance === null || monthData.asnbCurrentBalance === undefined) ? "" : monthData.asnbCurrentBalance;
-    tngBalanceInput.value = (monthData.tngCurrentBalance === null || monthData.tngCurrentBalance === undefined) ? "" : monthData.tngCurrentBalance;
-
+    function show(v){ return (v === null || v === undefined) ? "" : v; }
+    document.getElementById("incomeInput").value = monthData.income === 0 ? "" : monthData.income;
+    document.getElementById("spBalanceInput").value = show(monthData.spCurrentBalance);
+    document.getElementById("rhbBalanceInput").value = show(monthData.rhbCurrentBalance);
+    document.getElementById("maybankBalanceInput").value = show(monthData.maybankCurrentBalance);
+    document.getElementById("asnbBalanceInput").value = show(monthData.asnbCurrentBalance);
+    document.getElementById("tngBalanceInput").value = show(monthData.tngCurrentBalance);
     renderNotes(monthData);
   }
 
-  /* ============================================================
-     RENDER: NOTES / CATATAN
-     ============================================================ */
   function renderNotes(monthData){
-    var meta = MONTHS.find(function(m){ return m.key === state.selectedMonth; });
     var notesInput = document.getElementById("notesInput");
-    var notesCount = document.getElementById("notesCount");
-    var notesMonthLabel = document.getElementById("notesMonthLabel");
-
-    if(document.activeElement !== notesInput){
-      notesInput.value = monthData.notes || "";
-    }
-    notesMonthLabel.textContent = meta ? meta.short : "";
-    notesCount.textContent = (monthData.notes || "").length + " aksara";
+    if(document.activeElement !== notesInput) notesInput.value = monthData.notes || "";
+    document.getElementById("notesMonthLabel").textContent = currentMeta().short;
+    document.getElementById("notesCount").textContent = (monthData.notes || "").length + " aksara";
   }
 
   /* ============================================================
      RENDER ALL
      ============================================================ */
   function renderAll(){
+    refreshMonths();
+    var monthData = state.months[state.selectedMonth];
     renderMonthTabs();
     renderInputs();
-    renderExpenseList(state.months[state.selectedMonth]);
-    renderRhbWithdrawalList(state.months[state.selectedMonth]);
-    renderExtraIncomeList(state.months[state.selectedMonth]);
-    renderTrackerList(state.months[state.selectedMonth], ASNB_OPTS);
-    renderTrackerList(state.months[state.selectedMonth], TNG_OPTS);
-    renderTrackerList(state.months[state.selectedMonth], SP_OPTS);
+    renderExpenseList(monthData);
+    MOVE_ACCOUNTS.forEach(function(a){ renderMovementList(monthData, a.key); });
     renderCalculations();
+  }
+
+  /* ============================================================
+     EXCEL EXPORT — real .xlsx (Office Open XML) built in the browser.
+     No library / internet needed: the workbook XML is zipped here.
+     ============================================================ */
+  var Xlsx = (function(){
+    var CRC_TABLE = null;
+    function crc32(bytes){
+      if(!CRC_TABLE){
+        CRC_TABLE = new Uint32Array(256);
+        for(var n = 0; n < 256; n++){
+          var c = n;
+          for(var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+          CRC_TABLE[n] = c >>> 0;
+        }
+      }
+      var crc = 0xFFFFFFFF;
+      for(var i = 0; i < bytes.length; i++) crc = CRC_TABLE[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+      return (crc ^ 0xFFFFFFFF) >>> 0;
+    }
+    function utf8(str){ return new TextEncoder().encode(str); }
+    function esc(s){
+      return String(s)
+        .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "")
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    function colName(i){
+      var s = "";
+      i++;
+      while(i > 0){ var m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); }
+      return s;
+    }
+    // styles: 0 normal · 1 header · 2 money · 3 bold money · 4 bold text · 5 wrapped text
+    var STYLES = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+      '<numFmts count="1"><numFmt numFmtId="164" formatCode="#,##0.00"/></numFmts>' +
+      '<fonts count="3"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font>' +
+      '<font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts>' +
+      '<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>' +
+      '<fill><patternFill patternType="solid"><fgColor rgb="FF171E2E"/><bgColor indexed="64"/></patternFill></fill></fills>' +
+      '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>' +
+      '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+      '<cellXfs count="6">' +
+      '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
+      '<xf numFmtId="0" fontId="2" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/>' +
+      '<xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>' +
+      '<xf numFmtId="164" fontId="1" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1"/>' +
+      '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/>' +
+      '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf>' +
+      '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+
+    // cell: null | string | number | { v: value, s: styleIndex }
+    function sheetXml(sheet){
+      var rows = sheet.rows.map(function(r, ri){
+        var cells = r.map(function(cell, ci){
+          if(cell === null || cell === undefined || cell === "") return "";
+          var v = cell, s = 0;
+          if(typeof cell === "object"){ v = cell.v; s = cell.s || 0; }
+          if(v === null || v === undefined || v === "") return s ? '<c r="' + colName(ci) + (ri + 1) + '" s="' + s + '"/>' : "";
+          var ref = colName(ci) + (ri + 1);
+          if(typeof v === "number" && isFinite(v)){
+            return '<c r="' + ref + '"' + (s ? ' s="' + s + '"' : "") + '><v>' + v + '</v></c>';
+          }
+          return '<c r="' + ref + '" t="inlineStr"' + (s ? ' s="' + s + '"' : "") + '><is><t xml:space="preserve">' + esc(v) + '</t></is></c>';
+        }).join("");
+        return '<row r="' + (ri + 1) + '">' + cells + '</row>';
+      }).join("");
+      var cols = (sheet.widths || []).map(function(w, i){
+        return '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>';
+      }).join("");
+      var views = sheet.freezeHeader
+        ? '<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>'
+        : '<sheetViews><sheetView workbookViewId="0"/></sheetViews>';
+      return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+        '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+        views + '<sheetFormatPr defaultRowHeight="15"/>' + (cols ? '<cols>' + cols + '</cols>' : "") +
+        '<sheetData>' + rows + '</sheetData></worksheet>';
+    }
+
+    function zip(files){
+      var now = new Date();
+      var dosTime = (now.getHours() << 11) | (now.getMinutes() << 5) | Math.floor(now.getSeconds() / 2);
+      var dosDate = ((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate();
+      var parts = [], central = [], offset = 0;
+      files.forEach(function(f){
+        var name = utf8(f.name), data = f.data, crc = crc32(data);
+        var h = new DataView(new ArrayBuffer(30));
+        h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true);
+        h.setUint16(8, 0, true); h.setUint16(10, dosTime, true); h.setUint16(12, dosDate, true);
+        h.setUint32(14, crc, true); h.setUint32(18, data.length, true); h.setUint32(22, data.length, true);
+        h.setUint16(26, name.length, true); h.setUint16(28, 0, true);
+        parts.push(new Uint8Array(h.buffer), name, data);
+        var c = new DataView(new ArrayBuffer(46));
+        c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true);
+        c.setUint16(8, 0x0800, true); c.setUint16(10, 0, true); c.setUint16(12, dosTime, true);
+        c.setUint16(14, dosDate, true); c.setUint32(16, crc, true); c.setUint32(20, data.length, true);
+        c.setUint32(24, data.length, true); c.setUint16(28, name.length, true); c.setUint16(30, 0, true);
+        c.setUint16(32, 0, true); c.setUint16(34, 0, true); c.setUint16(36, 0, true);
+        c.setUint32(38, 0, true); c.setUint32(42, offset, true);
+        central.push(new Uint8Array(c.buffer), name);
+        offset += 30 + name.length + data.length;
+      });
+      var cdSize = central.reduce(function(s, p){ return s + p.length; }, 0);
+      var e = new DataView(new ArrayBuffer(22));
+      e.setUint32(0, 0x06054b50, true); e.setUint16(4, 0, true); e.setUint16(6, 0, true);
+      e.setUint16(8, files.length, true); e.setUint16(10, files.length, true);
+      e.setUint32(12, cdSize, true); e.setUint32(16, offset, true); e.setUint16(20, 0, true);
+      return new Blob(parts.concat(central, [new Uint8Array(e.buffer)]), {
+        type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      });
+    }
+
+    function build(sheets){
+      var files = [];
+      var ct = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+        '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+        '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+        '<Default Extension="xml" ContentType="application/xml"/>' +
+        '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+        '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' +
+        sheets.map(function(s, i){
+          return '<Override PartName="/xl/worksheets/sheet' + (i + 1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>';
+        }).join("") + '</Types>';
+      files.push({ name: "[Content_Types].xml", data: utf8(ct) });
+      files.push({ name: "_rels/.rels", data: utf8('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+        '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>' +
+        '</Relationships>') });
+      files.push({ name: "xl/workbook.xml", data: utf8('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+        '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+        '<sheets>' + sheets.map(function(s, i){
+          return '<sheet name="' + esc(s.name) + '" sheetId="' + (i + 1) + '" r:id="rId' + (i + 1) + '"/>';
+        }).join("") + '</sheets></workbook>') });
+      files.push({ name: "xl/_rels/workbook.xml.rels", data: utf8('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+        sheets.map(function(s, i){
+          return '<Relationship Id="rId' + (i + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' + (i + 1) + '.xml"/>';
+        }).join("") +
+        '<Relationship Id="rId' + (sheets.length + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
+        '</Relationships>') });
+      files.push({ name: "xl/styles.xml", data: utf8(STYLES) });
+      sheets.forEach(function(s, i){ files.push({ name: "xl/worksheets/sheet" + (i + 1) + ".xml", data: utf8(sheetXml(s)) }); });
+      return zip(files);
+    }
+
+    return { build: build };
+  })();
+
+  // Builds the workbook for one month. Read-only: never changes state.
+  function buildMonthSheets(monthKey){
+    var meta = monthMeta(monthKey);
+    var mo = state.months[monthKey];
+    var calc = calcMonth(mo);
+    var info = calc.ex.info;
+    var expById = {};
+    mo.expenses.forEach(function(e){ expById[e.id] = e; });
+    function H(t){ return { v: t, s: 1 }; }
+    function M(v){ return { v: r2(num(v)), s: 2 }; }
+    function MB(v){ return { v: r2(num(v)), s: 3 }; }
+    function B(t){ return { v: t, s: 4 }; }
+
+    // Monthly Summary
+    var S = [];
+    S.push([H("Item"), H("Value"), H("Note")]);
+    S.push([B("Month"), meta.label, monthKey]);
+    S.push(["Exported at", new Date().toLocaleString("en-MY"), ""]);
+    S.push([]);
+    S.push([B("INCOME & EXPENSES"), "", ""]);
+    S.push(["Income", M(calc.income), ""]);
+    S.push(["Total Expenses (each counted once)", MB(calc.expensesReserved), mo.expenses.length + " expense(s)"]);
+    S.push(["Expenses Paid", M(calc.expensesPaid), calc.ex.totals.paidCount + " fully paid"]);
+    MOVE_ACCOUNTS.forEach(function(a){
+      if(calc.paidByAccount[a.key] > 0) S.push(["   via linked " + a.name + " movements", M(calc.paidByAccount[a.key]), ""]);
+    });
+    if(calc.paidTick > 0) S.push(["   via paid tick (assumed from RHB)", M(calc.paidTick), "Not linked to a movement"]);
+    S.push(["Expenses Outstanding (Unpaid)", MB(calc.expensesStillNeeded), ""]);
+    if(calc.overpaidTotal > 0){
+      S.push(["⚠️ Linked payments above expense amount", M(calc.overpaidTotal),
+        calc.ex.overpaidList.map(function(o){ return o.name + " +" + formatRM(o.over); }).join("; ")]);
+    }
+    S.push([]);
+    S.push([B("RHB"), "", ""]);
+    S.push(["Total Needed in RHB (Still)", M(calc.rhbStillNeededTotal), ""]);
+    S.push(["RHB reserve (unpaid + paid from RHB)", M(calc.rhbRequired), ""]);
+    S.push(["Jumlah Bersih Diambil dari RHB", M(calc.totalWithdrawn), "Net movements + paid ticks"]);
+    S.push(["Baki RHB Sepatutnya", M(calc.computedRhbBalance), ""]);
+    S.push(["Baki RHB (bank, entered)", calc.hasRhbBalanceEntry ? M(calc.rhbCurrentBalance) : "Not entered",
+      calc.hasRhbBalanceEntry ? "Difference: " + formatRM(calc.rhbReconcileDiff) : ""]);
+    S.push([]);
+    S.push([B("MAYBANK"), "", ""]);
+    S.push(["Perbelanjaan Lain-lain / Available (Awal)", calc.shortfall > 0 ? "Short by " + formatRM(calc.shortfall) : M(calc.maybankOtherSpending), ""]);
+    S.push(["Total Masuk", M(calc.maybankTotalIn), ""]);
+    S.push(["Total Keluar", M(calc.maybankTotalOut), ""]);
+    S.push(["Baki Maybank Sepatutnya", M(calc.maybankExpectedBalance), ""]);
+    S.push(["Baki Maybank (bank, entered)", calc.hasBalanceEntry ? M(calc.maybankCurrentBalance) : "Not entered",
+      calc.hasBalanceEntry ? "Difference: " + formatRM(calc.maybankReconcileDiff) : ""]);
+    if(calc.hasBalanceEntry){
+      S.push(["Anggaran Dah Dibelanjakan (other spending)", M(calc.maybankSpentEstimate), "Excludes expenses paid from Maybank"]);
+    }
+    S.push([]);
+    S.push([B("OTHER ACCOUNTS"), "", ""]);
+    [["ASNB", "asnbEntries", "asnbCurrentBalance"], ["TNG Go+", "tngEntries", "tngCurrentBalance"], ["ShopeePay Money+", "spEntries", "spCurrentBalance"]].forEach(function(cfg){
+      var t = trackerTotals(mo[cfg[1]]);
+      S.push([cfg[0] + " — Baki (ikut catatan)", M(t.net), "Masuk " + formatRM(t.totalIn) + " · Keluar " + formatRM(t.totalOut)]);
+      S.push([cfg[0] + " — Baki Sebenar (entered)", hasNumber(mo[cfg[2]]) ? M(mo[cfg[2]]) : "Not entered", ""]);
+    });
+    S.push([]);
+    S.push([B("TOTAL ACCOUNT BALANCES"), "", ""]);
+    ACCOUNTS.forEach(function(a){
+      var res = resolveAccountBalance(a, monthKey);
+      S.push([a.name, res ? M(res.value) : "Not entered", res ? res.source : ""]);
+    });
+    S.push([]);
+    S.push([B("Notes"), { v: mo.notes || "", s: 5 }, ""]);
+
+    // Income
+    var I = [[H("Month"), H("Date"), H("Description"), H("Account"), H("Amount (RM)"), H("Counted as Income?")]];
+    I.push([monthKey, "", "Monthly income (Income field)", "", M(calc.income), "Yes"]);
+    MOVE_ACCOUNTS.forEach(function(a){
+      mo[a.listKey].forEach(function(x){
+        if(x.direction === "in") I.push([monthKey, x.date || "", x.name || "(Tiada nama)", a.name, M(x.amount), "No — incoming movement (" + x.id + ")"]);
+      });
+    });
+
+    // Expenses
+    var E = [[H("Expense ID"), H("Date Logged"), H("Expense"), H("Amount (RM)"), H("Status"), H("Paid Tick")]
+      .concat(LINK_ACCOUNTS.map(function(a){ return H("Paid via " + a.name + " link"); }))
+      .concat([H("Paid via Tick (RHB)"), H("Total Paid"), H("Outstanding"), H("Linked Overpayment"), H("Linked Movements")])];
+    mo.expenses.forEach(function(e){
+      var i = info[e.id];
+      var statusText = i.status === "paid" ? "Paid" : (i.status === "partial" ? "Partially paid" : "Unpaid");
+      E.push([e.id, e.date || "", e.name || "(Tiada nama)", M(i.amount), statusText,
+        i.linked ? "(ignored — linked)" : (e.paid ? "Yes" : "No")]
+        .concat(LINK_ACCOUNTS.map(function(a){ return M(i.paidBy[a.key]); }))
+        .concat([M(i.paidTick), M(i.paid), M(i.outstanding), M(i.overpaid),
+          i.moves.map(function(mv){ return moveAccount(mv.account).name + " " + mv.id + " " + (mv.direction === "in" ? "Masuk " : "Keluar ") + formatRM(mv.amount) + (mv.name ? " (" + mv.name + ")" : ""); }).join("; ")]));
+    });
+    E.push([B("TOTAL"), "", "", MB(calc.expensesReserved), "", ""]
+      .concat(LINK_ACCOUNTS.map(function(a){ return MB(calc.paidByAccount[a.key]); }))
+      .concat([MB(calc.paidTick), MB(calc.expensesPaid), MB(calc.expensesStillNeeded), MB(calc.overpaidTotal), ""]));
+
+    var sheets = [
+      { name: "Monthly Summary", rows: S, widths: [44, 22, 50] },
+      { name: "Income", rows: I, widths: [10, 12, 34, 18, 14, 34], freezeHeader: true },
+      { name: "Expenses", rows: E, widths: [11, 12, 28, 13, 15, 18, 16, 18, 16, 22, 16, 18, 13, 13, 18, 60], freezeHeader: true }
+    ];
+
+    // One sheet per account movement log
+    var sheetNames = { rhb: "RHB Movements", maybank: "Maybank Movements", tng: "TNG Go+ Movements", sp: "ShopeePay Movements", asnb: "ASNB Movements" };
+    MOVE_ACCOUNTS.forEach(function(a){
+      var R = [[H("Transaction ID"), H("Date Logged"), H("Description"), H("Account"), H("Direction"), H("Amount (RM)"),
+        H("Effect on Balance (RM)"), H("Linked Expense ID"), H("Linked Expense"), H("Receipt"), H("Receipt Reference")]];
+      mo[a.listKey].forEach(function(x){
+        var linkId = canLink(a.key) ? x.linkedExpenseId : null;
+        var linked = linkId ? expById[linkId] : null;
+        var rKey = Receipts.makeKey(monthKey, a.key, x.id);
+        var hasR = Receipts.has(rKey);
+        R.push([x.id, x.date || "", x.name || "(Tiada nama)", a.name, x.direction === "out" ? "Keluar (Out)" : "Masuk (In)",
+          M(x.amount), M(x.direction === "out" ? -num(x.amount) : num(x.amount)),
+          linkId || "", linked ? (linked.name || "(Tiada nama)") : "",
+          hasR ? "Yes" : "No", hasR ? "IndexedDB: " + rKey : ""]);
+      });
+      var t = trackerTotals(mo[a.listKey]);
+      R.push([]);
+      R.push([B("Total Masuk"), "", "", "", "", MB(t.totalIn)]);
+      R.push([B("Total Keluar"), "", "", "", "", MB(t.totalOut)]);
+      R.push([B("Net"), "", "", "", "", MB(t.net)]);
+      sheets.push({ name: sheetNames[a.key], rows: R, widths: [14, 12, 28, 18, 14, 13, 18, 16, 24, 9, 34], freezeHeader: true });
+    });
+    return sheets;
+  }
+
+  function exportMonthToExcel(monthKey){
+    try{
+      var blob = Xlsx.build(buildMonthSheets(monthKey));
+      var a = document.createElement("a");
+      var url = URL.createObjectURL(blob);
+      a.href = url;
+      a.download = "Money_Tracker_" + monthKey + ".xlsx";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 4000);
+      return true;
+    }catch(err){
+      console.error(err);
+      showError("Excel tak dapat dibuat", err);
+      return false;
+    }
+  }
+
+  /* ============================================================
+     DELETE MONTH + ROLL FORWARD
+     ============================================================ */
+  function deleteMonth(monthKey){
+    refreshMonths();
+    var keysBefore = MONTHS.map(function(m){ return m.key; });
+    var idx = keysBefore.indexOf(monthKey);
+    if(idx === -1) return;
+    var newKey = nextMonthKey(keysBefore[keysBefore.length - 1]);
+    while(state.months[newKey]) newKey = nextMonthKey(newKey);
+
+    delete state.months[monthKey];
+    state.months[newKey] = emptyMonth(); // fresh structure, nothing copied
+    refreshMonths();
+    while(MONTHS.length < ACTIVE_MONTH_COUNT){
+      state.months[nextMonthKey(MONTHS[MONTHS.length - 1].key)] = emptyMonth();
+      refreshMonths();
+    }
+    state.selectedMonth = MONTHS[Math.min(idx, MONTHS.length - 1)].key;
+    saveState();
+    renderAll();
+
+    Receipts.removeMonth(monthKey).catch(function(err){
+      showError("Resit bulan dipadam tak dapat dibuang sepenuhnya", err);
+    });
   }
 
   /* ============================================================
      EVENT WIRING
      ============================================================ */
+  function addMovement(accountKey){
+    var acct = moveAccount(accountKey);
+    var ui = MOVE_UI[accountKey];
+    var monthData = state.months[state.selectedMonth];
+    var entry = { id: newId(acct.idPrefix), name: "", amount: 0, direction: ui.defaultDir, linkedExpenseId: null, date: todayISO() };
+    if(accountKey === "rhb") entry.pocket = "expenses";
+    monthData[acct.listKey].push(entry);
+    saveState();
+    renderMovementList(monthData, accountKey);
+    renderCalculations();
+    var rows = document.querySelectorAll("#" + ui.listId + " .withdrawal-row input[type='text']");
+    if(rows.length) rows[rows.length - 1].focus();
+  }
+
+  function wireBalanceInput(id, field){
+    document.getElementById(id).addEventListener("input", function(e){
+      var val = parseFloat(e.target.value);
+      state.months[state.selectedMonth][field] = e.target.value === "" ? null : (isNaN(val) ? null : val);
+      saveState();
+      renderCalculations();
+    });
+  }
+
   function wireEvents(){
     document.getElementById("incomeInput").addEventListener("input", function(e){
       var val = parseFloat(e.target.value);
@@ -2316,41 +3053,11 @@
       saveState();
       renderCalculations();
     });
-
-    document.getElementById("rhbBalanceInput").addEventListener("input", function(e){
-      var val = parseFloat(e.target.value);
-      state.months[state.selectedMonth].rhbCurrentBalance = e.target.value === "" ? null : (isNaN(val) ? null : val);
-      saveState();
-      renderCalculations();
-    });
-
-    document.getElementById("maybankBalanceInput").addEventListener("input", function(e){
-      var val = parseFloat(e.target.value);
-      state.months[state.selectedMonth].maybankCurrentBalance = e.target.value === "" ? null : (isNaN(val) ? null : val);
-      saveState();
-      renderCalculations();
-    });
-
-    document.getElementById("asnbBalanceInput").addEventListener("input", function(e){
-      var val = parseFloat(e.target.value);
-      state.months[state.selectedMonth].asnbCurrentBalance = e.target.value === "" ? null : (isNaN(val) ? null : val);
-      saveState();
-      renderAccountTotals();
-    });
-
-    document.getElementById("tngBalanceInput").addEventListener("input", function(e){
-      var val = parseFloat(e.target.value);
-      state.months[state.selectedMonth].tngCurrentBalance = e.target.value === "" ? null : (isNaN(val) ? null : val);
-      saveState();
-      renderAccountTotals();
-    });
-
-    document.getElementById("spBalanceInput").addEventListener("input", function(e){
-      var val = parseFloat(e.target.value);
-      state.months[state.selectedMonth].spCurrentBalance = e.target.value === "" ? null : (isNaN(val) ? null : val);
-      saveState();
-      renderAccountTotals();
-    });
+    wireBalanceInput("rhbBalanceInput", "rhbCurrentBalance");
+    wireBalanceInput("maybankBalanceInput", "maybankCurrentBalance");
+    wireBalanceInput("asnbBalanceInput", "asnbCurrentBalance");
+    wireBalanceInput("tngBalanceInput", "tngCurrentBalance");
+    wireBalanceInput("spBalanceInput", "spCurrentBalance");
 
     document.getElementById("notesInput").addEventListener("input", function(e){
       var monthData = state.months[state.selectedMonth];
@@ -2360,10 +3067,9 @@
     });
 
     document.getElementById("notesClearBtn").addEventListener("click", function(){
-      var meta = MONTHS.find(function(m){ return m.key === state.selectedMonth; });
       openModal(
         "Kosongkan catatan?",
-        "Catatan untuk " + (meta ? meta.label : "bulan ini") + " akan dipadam. Bulan lain tidak terjejas.",
+        "Catatan untuk " + currentMeta().label + " akan dipadam. Bulan lain tidak terjejas.",
         function(){
           state.months[state.selectedMonth].notes = "";
           saveState();
@@ -2374,119 +3080,82 @@
 
     document.getElementById("addExpenseBtn").addEventListener("click", function(){
       var monthData = state.months[state.selectedMonth];
-      monthData.expenses.push({ id: "exp" + (expenseIdCounter++), name: "", amount: 0, paid: false });
+      monthData.expenses.push({ id: newId("exp"), name: "", amount: 0, paid: false, date: todayISO() });
       saveState();
       renderExpenseList(monthData);
       renderCalculations();
-      // focus the new expense name field
       var rows = document.querySelectorAll("#expenseList .expense-row input[type='text']");
       if(rows.length) rows[rows.length - 1].focus();
     });
 
-    document.getElementById("addRhbWithdrawalBtn").addEventListener("click", function(){
-      var monthData = state.months[state.selectedMonth];
-      monthData.rhbWithdrawals.push({ id: "wd" + (withdrawalIdCounter++), name: "", amount: 0, pocket: "expenses", direction: "out", linkedExpenseId: null });
-      saveState();
-      renderRhbWithdrawalList(monthData);
-      renderCalculations();
-      // focus the new entry's name field
-      var rows = document.querySelectorAll("#rhbWithdrawalList .withdrawal-row input[type='text']");
-      if(rows.length) rows[rows.length - 1].focus();
-    });
+    document.getElementById("addRhbWithdrawalBtn").addEventListener("click", function(){ addMovement("rhb"); });
+    document.getElementById("addMaybankMovementBtn").addEventListener("click", function(){ addMovement("maybank"); });
+    document.getElementById("addAsnbBtn").addEventListener("click", function(){ addMovement("asnb"); });
+    document.getElementById("addTngBtn").addEventListener("click", function(){ addMovement("tng"); });
+    document.getElementById("addSpBtn").addEventListener("click", function(){ addMovement("sp"); });
 
+    // Auto-link: unlinked Keluar movements in ANY account whose name matches
+    // exactly one expense get linked to it.
     document.getElementById("autoLinkBtn").addEventListener("click", function(){
       var monthData = state.months[state.selectedMonth];
       var norm = function(s){ return String(s || "").trim().toLowerCase(); };
       var linkedCount = 0;
       var skippedAmbiguous = [];
 
-      monthData.rhbWithdrawals.forEach(function(w){
-        if(w.pocket !== "expenses" || w.linkedExpenseId) return; // only unlinked, expenses-pocket entries
-        var wName = norm(w.name);
-        if(!wName) return;
-
-        var matches = monthData.expenses.filter(function(e){
-          var eName = norm(e.name);
-          return eName && (eName === wName || eName.indexOf(wName) !== -1 || wName.indexOf(eName) !== -1);
+      MOVE_ACCOUNTS.forEach(function(a){
+        monthData[a.listKey].forEach(function(w){
+          if(!canLink(a.key) || w.linkedExpenseId || w.direction !== "out") return;
+          var wName = norm(w.name);
+          if(!wName) return;
+          var matches = monthData.expenses.filter(function(e){
+            var eName = norm(e.name);
+            return eName && (eName === wName || eName.indexOf(wName) !== -1 || wName.indexOf(eName) !== -1);
+          });
+          if(matches.length === 1){
+            w.linkedExpenseId = matches[0].id;
+            linkedCount++;
+          } else if(matches.length > 1){
+            skippedAmbiguous.push(w.name + " (" + a.name + ")");
+          }
         });
-
-        if(matches.length === 1){
-          w.linkedExpenseId = matches[0].id;
-          linkedCount++;
-        } else if(matches.length > 1){
-          skippedAmbiguous.push(w.name);
-        }
       });
 
       saveState();
-      renderRhbWithdrawalList(monthData);
-      renderCalculations();
+      renderAll();
 
       var msg = linkedCount > 0
-        ? linkedCount + " pergerakan berjaya di-link ikut nama yang sepadan dengan expense."
+        ? linkedCount + " pergerakan Keluar berjaya di-link ikut nama yang sepadan dengan expense (semua akaun)."
         : "Tiada pergerakan baru yang sepadan untuk di-link. Semak nama entry vs nama expense.";
       if(skippedAmbiguous.length > 0){
-        msg += " Ada " + skippedAmbiguous.length + " nama yang sepadan dengan lebih dari satu expense (link manual je untuk ni): " + skippedAmbiguous.join(", ") + ".";
+        msg += "\n\nAda " + skippedAmbiguous.length + " nama yang sepadan dengan lebih dari satu expense (link manual je untuk ni): " + skippedAmbiguous.join(", ") + ".";
       }
-      openModal("Auto-link selesai", msg, function(){});
-      document.getElementById("modalConfirm").style.display = "none";
-      document.getElementById("modalCancel").textContent = "OK";
-    });
-
-    document.getElementById("addExtraIncomeBtn").addEventListener("click", function(){
-      var monthData = state.months[state.selectedMonth];
-      monthData.maybankExtraIncome.push({ id: "ext" + (extraIncomeIdCounter++), name: "", amount: 0 });
-      saveState();
-      renderExtraIncomeList(monthData);
-      renderCalculations();
-      // focus the new entry's name field
-      var rows = document.querySelectorAll("#extraIncomeList .expense-row input[type='text']");
-      if(rows.length) rows[rows.length - 1].focus();
-    });
-
-    document.getElementById("addAsnbBtn").addEventListener("click", function(){
-      var monthData = state.months[state.selectedMonth];
-      monthData.asnbEntries.push({ id: "asnb" + (asnbIdCounter++), name: "", amount: 0, direction: "in" });
-      saveState();
-      renderTrackerList(monthData, ASNB_OPTS);
-      var rows = document.querySelectorAll("#asnbList .withdrawal-row input[type='text']");
-      if(rows.length) rows[rows.length - 1].focus();
-    });
-
-    document.getElementById("addTngBtn").addEventListener("click", function(){
-      var monthData = state.months[state.selectedMonth];
-      monthData.tngEntries.push({ id: "tng" + (tngIdCounter++), name: "", amount: 0, direction: "in" });
-      saveState();
-      renderTrackerList(monthData, TNG_OPTS);
-      var rows = document.querySelectorAll("#tngList .withdrawal-row input[type='text']");
-      if(rows.length) rows[rows.length - 1].focus();
-    });
-
-    document.getElementById("addSpBtn").addEventListener("click", function(){
-      var monthData = state.months[state.selectedMonth];
-      monthData.spEntries.push({ id: "sp" + (spIdCounter++), name: "", amount: 0, direction: "in" });
-      saveState();
-      renderTrackerList(monthData, SP_OPTS);
-      var rows = document.querySelectorAll("#spList .withdrawal-row input[type='text']");
-      if(rows.length) rows[rows.length - 1].focus();
+      var over = calcExpenses(monthData).overpaidList;
+      if(over.length){
+        msg += "\n\n⚠️ Bayaran link melebihi expense: " + over.map(function(o){ return o.name + " +" + formatRM(o.over); }).join(", ") + ". Semak kalau ada pergerakan yang sama di-link dua kali (contoh: pindahan RHB→Maybank dan bayaran dari Maybank).";
+      }
+      openModal("Auto-link selesai", msg, null, { hideConfirm: true, cancelText: "OK" });
     });
 
     document.getElementById("overallToggle").addEventListener("click", function(){
-      var body = document.getElementById("overallBody");
-      var btn = document.getElementById("overallToggle");
-      body.classList.toggle("open");
-      btn.classList.toggle("open");
+      document.getElementById("overallBody").classList.toggle("open");
+      document.getElementById("overallToggle").classList.toggle("open");
+    });
+
+    document.getElementById("downloadExcelBtn").addEventListener("click", function(){
+      exportMonthToExcel(state.selectedMonth);
     });
 
     document.getElementById("resetMonthBtn").addEventListener("click", function(){
-      var meta = MONTHS.find(function(m){ return m.key === state.selectedMonth; });
+      var meta = currentMeta();
+      var key = meta.key;
       openModal(
         "Reset " + meta.label + "?",
-        "Are you sure you want to reset this month's data? Income, expenses, RHB movements, Maybank, notes, ASNB, TNG Go+, and ShopeePay Money+ for " + meta.label + " will be cleared. Other months are not affected.",
+        "Are you sure you want to reset this month's data? Income, expenses, RHB movements, Maybank movements, notes, ASNB, TNG Go+, ShopeePay Money+ and receipt photos for " + meta.label + " will be cleared. Other months are not affected.",
         function(){
-          state.months[state.selectedMonth] = emptyMonth();
+          state.months[key] = emptyMonth();
           saveState();
           renderAll();
+          Receipts.removeMonth(key).then(refreshReceiptControls).catch(function(err){ console.warn(err); });
         }
       );
     });
@@ -2494,40 +3163,134 @@
     document.getElementById("resetAllBtn").addEventListener("click", function(){
       openModal(
         "Reset ALL data?",
-        "This will permanently erase income, expenses, RHB movements, Maybank, notes, ASNB, TNG Go+, and ShopeePay Money+ data for every month from September 2026 to March 2027. This cannot be undone.",
+        "This will permanently erase income, expenses, RHB movements, Maybank movements, notes, ASNB, TNG Go+, ShopeePay Money+ and receipt photos for every month from " +
+          MONTHS[0].label + " to " + MONTHS[MONTHS.length - 1].label + ". This cannot be undone.",
         function(){
-          state = defaultState();
-          expenseIdCounter = 1;
+          // keep the current month window; ID counters keep counting up so a
+          // new transaction can never pick up an old receipt
+          state = defaultState(MONTHS.map(function(m){ return m.key; }));
           saveState();
           renderAll();
+          Receipts.clearAll().then(refreshReceiptControls).catch(function(err){ console.warn(err); });
         }
       );
     });
 
+    document.getElementById("deleteMonthBtn").addEventListener("click", function(){
+      var meta = currentMeta();
+      var key = meta.key;
+      var newMeta = monthMeta(nextMonthKey(MONTHS[MONTHS.length - 1].key));
+      var receiptCount = Receipts.countForMonth(key);
+      openModal(
+        "Delete " + meta.label + "?",
+        "All of " + meta.label + "'s income, expenses, movements (RHB, Maybank, ASNB, TNG Go+, ShopeePay Money+), notes and " +
+          receiptCount + " receipt photo(s) will be permanently deleted. This cannot be undone.\n\n" +
+          newMeta.label + " will be added as a new, empty month so 7 months stay active. Other months are not affected.\n\n" +
+          "Tip: download this month to Excel first to keep a record.",
+        function(){ deleteMonth(key); },
+        {
+          confirmText: "Delete Month",
+          extraText: "⬇️ Download Excel first (" + meta.short + ")",
+          onExtra: function(btn){
+            if(exportMonthToExcel(key)){
+              btn.textContent = "✓ Excel downloaded — you can now delete";
+              btn.classList.add("done");
+            }
+          }
+        }
+      );
+    });
+
+    // Modal
     document.getElementById("modalCancel").addEventListener("click", closeModal);
     document.getElementById("modalOverlay").addEventListener("click", function(e){
       if(e.target === document.getElementById("modalOverlay")) closeModal();
     });
     document.getElementById("modalConfirm").addEventListener("click", function(){
-      if(pendingResetAction) pendingResetAction();
+      var fn = pendingResetAction;
       closeModal();
+      if(fn) fn();
+    });
+    document.getElementById("modalExtra").addEventListener("click", function(e){
+      if(pendingExtraAction) pendingExtraAction(e.currentTarget);
+    });
+
+    // Receipt review popup
+    document.getElementById("receiptCloseBtn").addEventListener("click", closeReceiptModal);
+    document.getElementById("receiptOverlay").addEventListener("click", function(e){
+      if(e.target === document.getElementById("receiptOverlay")) closeReceiptModal();
+    });
+    document.getElementById("receiptReplaceInput").addEventListener("change", function(e){
+      var input = e.target;
+      var file = input.files && input.files[0];
+      if(!file || !receiptView.key) return;
+      var msg = document.getElementById("receiptImgMsg");
+      msg.style.display = "block";
+      msg.textContent = "Menyimpan…";
+      document.getElementById("receiptImg").style.display = "none";
+      Receipts.save(receiptView.month, receiptView.account, receiptView.tx, file).then(function(){
+        input.value = "";
+        showSaved();
+        loadReceiptImage();
+        refreshReceiptControls();
+      }).catch(function(err){
+        input.value = "";
+        loadReceiptImage();
+        msg.textContent = "Tak dapat simpan: " + (err && err.message ? err.message : err);
+      });
+    });
+    document.getElementById("receiptDeleteBtn").addEventListener("click", function(){
+      var btn = document.getElementById("receiptDeleteBtn");
+      if(!btn.classList.contains("armed")){
+        btn.classList.add("armed");
+        btn.textContent = "Tap again to delete";
+        return;
+      }
+      var key = receiptView.key;
+      Receipts.remove(key).then(function(){
+        closeReceiptModal();
+        refreshReceiptControls();
+      }).catch(function(err){
+        btn.classList.remove("armed");
+        btn.textContent = "🗑️ Delete";
+        document.getElementById("receiptImgMsg").textContent = "Tak dapat padam: " + (err && err.message ? err.message : err);
+      });
     });
   }
 
   /* ============================================================
      MODAL HELPERS
+     opts: { confirmText, cancelText, hideConfirm, extraText, onExtra }
      ============================================================ */
-  function openModal(title, message, onConfirm){
+  function openModal(title, message, onConfirm, opts){
+    opts = opts || {};
     document.getElementById("modalTitle").textContent = title;
     document.getElementById("modalMessage").textContent = message;
-    pendingResetAction = onConfirm;
+    var confirmBtn = document.getElementById("modalConfirm");
+    var cancelBtn = document.getElementById("modalCancel");
+    var extraBtn = document.getElementById("modalExtra");
+    confirmBtn.textContent = opts.confirmText || "Yes, Reset";
+    confirmBtn.style.display = opts.hideConfirm ? "none" : "";
+    cancelBtn.textContent = opts.cancelText || "Cancel";
+    if(opts.extraText){
+      extraBtn.textContent = opts.extraText;
+      extraBtn.classList.remove("done");
+      extraBtn.style.display = "";
+    } else {
+      extraBtn.style.display = "none";
+    }
+    pendingResetAction = onConfirm || null;
+    pendingExtraAction = opts.onExtra || null;
     document.getElementById("modalOverlay").classList.add("show");
   }
   function closeModal(){
     document.getElementById("modalOverlay").classList.remove("show");
     document.getElementById("modalConfirm").style.display = "";
+    document.getElementById("modalConfirm").textContent = "Yes, Reset";
     document.getElementById("modalCancel").textContent = "Cancel";
+    document.getElementById("modalExtra").style.display = "none";
     pendingResetAction = null;
+    pendingExtraAction = null;
   }
 
   /* ============================================================
@@ -2535,9 +3298,17 @@
      ============================================================ */
   function init(){
     state = loadState();
+    refreshMonths();
     wireEvents();
     renderAll();
+    // receipts index loads asynchronously; refresh the buttons when ready
+    Receipts.init().then(refreshReceiptControls).catch(function(err){
+      console.warn("Receipt storage unavailable:", err);
+    });
   }
+
+  // exposed only for automated testing; not used by the app itself
+  window.__moneyTracker = { calcMonth: calcMonth, getState: function(){ return state; }, receipts: Receipts, buildMonthSheets: buildMonthSheets };
 
   document.addEventListener("DOMContentLoaded", init);
 })();
