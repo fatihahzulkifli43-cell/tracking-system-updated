@@ -867,6 +867,258 @@
   .modal-actions .replace{ flex:1; padding:13px; border-radius: var(--radius-md); font-size:14.5px; font-weight:700; cursor:pointer; position:relative; overflow:hidden; background: var(--blue-soft); color: var(--blue); text-align:center; display:flex; align-items:center; justify-content:center; }
   .modal-actions .danger{ background: var(--red-soft); color: var(--red); }
   .modal-actions .danger.armed{ background: var(--red); color:#fff; }
+
+  /* ============================================================
+     v3.1 — commitment due dates
+     ============================================================ */
+  .expense-due{
+    flex: 1 0 100%;
+    min-width: 0;
+    display:flex;
+    flex-wrap: wrap;
+    align-items:center;
+    gap: 6px 8px;
+    padding-left: 0;
+  }
+  .expense-due .due-label{
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-soft);
+    white-space: nowrap;
+  }
+  .expense-due .due-input-wrap{
+    flex: 0 1 158px;
+    min-width: 0;
+    display:flex;
+    align-items:center;
+    background: var(--card-muted);
+    border-radius: var(--radius-sm);
+    border: 1.5px solid transparent;
+    padding: 0 8px;
+    transition: border-color .15s ease;
+  }
+  .expense-due .due-input-wrap:focus-within{ border-color: var(--teal); }
+  .expense-due input[type="date"]{
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    min-height: 34px;
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: 16px; /* >=16px so iOS Safari doesn't auto-zoom on focus */
+    font-weight: 600;
+    color: var(--text-main);
+    font-family: var(--font);
+    padding: 4px 0;
+  }
+  .expense-due input[type="date"].is-empty{ color: #9aa4b8; }
+  .expense-due .due-clear{
+    flex: 0 0 auto;
+    width: 26px;
+    height: 26px;
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-soft);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .expense-due .due-clear[hidden]{ display:none; }
+  .due-badge{
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 999px;
+    padding: 4px 9px;
+    white-space: nowrap;
+  }
+  .due-badge:empty{ display:none; }
+  .due-badge.due-overdue{ color: var(--red); background: var(--red-soft); }
+  .due-badge.due-today{ color: #b45309; background: var(--amber-soft); }
+  .due-badge.due-upcoming{ color: var(--text-soft); background: var(--card-muted); }
+  .due-badge.due-paid{ color: var(--green); background: var(--green-soft); }
+  .expense-row.is-overdue{ box-shadow: inset 3px 0 0 var(--red); padding-left: 6px; margin-left: -6px; }
+
+  /* ============================================================
+     v3.3 — simple movement rows (all accounts: RHB, Maybank, ASNB, TNG, ShopeePay)
+     line 1: description + delete · line 2: type + amount · line 3: receipt
+     ============================================================ */
+  .withdrawal-row.move-card,
+  .withdrawal-row.move-card:last-of-type{
+    background: #fff;
+    border: 1px solid #e4e8ef;
+    border-radius: 12px;
+    padding: 8px;
+    margin: 0 0 8px;
+  }
+  .move-card .mc-line{ display:flex; align-items:center; gap: 6px; }
+  .move-card .mc-line + .mc-line{ margin-top: 6px; }
+
+  .move-card .mc-control{
+    height: 38px;
+    min-width: 0;
+    border: 1px solid #e4e8ef;
+    background: var(--card-muted);
+    border-radius: 8px;
+    font-family: var(--font);
+    font-size: 15px;
+    color: var(--text-main);
+    transition: border-color .15s ease, background .15s ease;
+  }
+  .move-card .mc-control:focus,
+  .move-card .mc-control:focus-within{ border-color: var(--teal); background: #fff; outline: none; }
+
+  .move-card input.mc-desc{ flex: 1 1 auto; width: 100%; padding: 0 10px; font-weight: 600; }
+  .move-card input.mc-desc::placeholder{ color: #9aa4b8; font-weight: 500; }
+
+  .move-card .mc-del{
+    flex: 0 0 auto;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #a3acbb;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor: pointer;
+    transition: background .15s ease, color .15s ease;
+  }
+  .move-card .mc-del:hover,
+  .move-card .mc-del:focus-visible{ background: var(--red-soft); color: var(--red); outline: none; }
+  .move-card .mc-del:active{ transform: scale(0.92); }
+
+  .move-card .mc-fields > *{ flex: 1 1 0; width: 100%; }
+  .move-card select.mc-select{
+    padding: 0 28px 0 10px;
+    font-size: 14px;
+    font-weight: 700;
+    -webkit-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235b6472' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    text-overflow: ellipsis;
+  }
+  .move-card select.mc-select.dir-in{ color: var(--green); }
+  .move-card select.mc-select.dir-out{ color: var(--red); }
+
+  .move-card .mc-amount{ display:flex; align-items:center; padding: 0 10px; }
+  .move-card .mc-amount span{ font-size: 13px; font-weight: 700; color: var(--text-soft); margin-right: 6px; }
+  .move-card .mc-amount input{
+    flex: 1 1 auto; min-width: 0; width: 100%; height: 100%;
+    border: none; background: transparent; outline: none; padding: 0;
+    font-family: var(--font); font-size: 15px; font-weight: 700; color: var(--text-main);
+    text-align: right; -moz-appearance: textfield;
+  }
+  .move-card .mc-amount input::-webkit-outer-spin-button,
+  .move-card .mc-amount input::-webkit-inner-spin-button{ -webkit-appearance: none; margin: 0; }
+  .move-card .mc-amount input::placeholder{ color: #b7bfcc; }
+
+  /* line 3: optional "Link" button (left) · receipt action (right) */
+  .move-card [hidden]{ display: none !important; }
+  .move-card .mc-foot{ justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; min-height: 24px; }
+  .move-card .mc-link-btn{
+    flex: 0 0 auto;
+    min-width: 0;
+    height: 24px;
+    padding: 0 6px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--blue);
+    font-family: var(--font);
+    font-size: 12.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .move-card .mc-link-btn:hover{ background: var(--blue-soft); }
+
+  /* selector, shown only after tapping "Link" — its own full-width row */
+  .move-card .mc-picker select.mc-link-select{
+    flex: 1 1 auto;
+    width: 100%;
+    height: 34px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-main);
+  }
+  .move-card .mc-picker-cancel{
+    flex: 0 0 auto;
+    height: 34px;
+    padding: 0 10px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-soft);
+    font-family: var(--font);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .move-card .mc-picker-cancel:hover{ background: var(--card-muted); }
+
+  /* linked commitment chip */
+  .move-card .mc-chip{
+    gap: 8px;
+    padding: 6px 6px 6px 10px;
+    background: #f6f9ff;
+    border: 1px solid #dde7fb;
+    border-radius: 8px;
+  }
+  .move-card .mc-chip-main{ flex: 1 1 auto; min-width: 0; }
+  .move-card .mc-chip-name{
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-main);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .move-card .mc-chip-meta{
+    display:flex;
+    flex-wrap: wrap;
+    gap: 2px 10px;
+    margin-top: 1px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-soft);
+  }
+  .move-card .mc-chip-rem{ color: #b45309; }
+  .move-card .mc-chip-rem.done{ color: var(--green); }
+  .move-card .mc-chip-unlink{
+    flex: 0 0 auto;
+    height: 26px;
+    padding: 0 8px;
+    border: 1px solid #dde7fb;
+    border-radius: 6px;
+    background: #fff;
+    color: var(--text-soft);
+    font-family: var(--font);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .move-card .mc-chip-unlink:hover{ color: var(--red); border-color: #f6c7bf; background: var(--red-soft); }
+  .move-card .receipt-ctrl{ flex: 0 0 auto; margin-left: auto; gap: 4px; }
+  .move-card .receipt-btn,
+  .move-card .receipt-btn.review{
+    height: 24px;
+    padding: 0 6px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-soft);
+  }
+  .move-card .receipt-btn.review{ color: var(--blue); }
+  .move-card .receipt-btn:hover{ background: var(--card-muted); color: var(--text-main); }
+  .move-card .receipt-btn.review:hover{ background: var(--blue-soft); color: var(--blue); }
+  .move-card .receipt-chip{ padding: 0; background: none; font-size: 12.5px; color: var(--green); }
 </style>
 </head>
 <body>
@@ -894,7 +1146,7 @@
         <div class="value" id="sumIncome">RM0.00</div>
       </div>
       <div class="summary-item">
-        <div class="label">🧾 Expenses Reserved (Unpaid)</div>
+        <div class="label">🧾 Commitments Reserved (Unpaid)</div>
         <div class="value" id="sumExpenses">RM0.00</div>
       </div>
       <div class="summary-item wide">
@@ -919,16 +1171,16 @@
 
   <!-- EXPENSES -->
   <div class="card">
-    <h2>🧾 Expenses</h2>
+    <h2>🧾 Commitments</h2>
     <div id="expenseList"></div>
-    <div class="empty-state" id="emptyExpenses" style="display:none;">No expenses yet.</div>
-    <button class="add-expense-btn" id="addExpenseBtn">+ Add Expense</button>
+    <div class="empty-state" id="emptyExpenses" style="display:none;">No commitments yet.</div>
+    <button class="add-expense-btn" id="addExpenseBtn">+ Add Commitment</button>
     <div class="expense-total-row">
-      <div class="label">Total Expenses</div>
+      <div class="label">Total Commitments</div>
       <div class="value" id="expenseTotal">RM0.00</div>
     </div>
     <div class="expense-paid-note" id="expensePaidNote"></div>
-    <div class="reserve-banner" id="reserveBanner">🔴 Need RM0.00 in RHB for Reserved Expenses</div>
+    <div class="reserve-banner" id="reserveBanner">🔴 Need RM0.00 in RHB for Reserved Commitments</div>
   </div>
 
   <!-- RHB -->
@@ -936,7 +1188,7 @@
     <h2>🏦 RHB</h2>
 
     <div class="row-line">
-      <div class="label">Expenses Reserved (Still Needed)</div>
+      <div class="label">Commitments Reserved (Still Needed)</div>
       <div class="value" id="rhbExpensesReserved">RM0.00</div>
     </div>
 
@@ -961,12 +1213,12 @@
     </div>
 
     <div class="row-line total">
-      <div class="label">🧾 Baki RHB Sepatutnya (Expenses Reserved Tinggal)</div>
+      <div class="label">🧾 Baki RHB Sepatutnya (Commitments Reserved Tinggal)</div>
       <div class="value" id="rhbComputedBalance">RM0.00</div>
     </div>
 
     <div class="shortfall-banner" id="rhbExpensesOverBanner" style="display:none;">
-      <div class="big" id="rhbExpensesOverAmount">⚠️ Expenses Reserved lebih guna RM0.00</div>
+      <div class="big" id="rhbExpensesOverAmount">⚠️ Commitments Reserved lebih guna RM0.00</div>
       <div class="small">Bayaran melebihi jumlah yang direserve.</div>
     </div>
 
@@ -1164,15 +1416,15 @@
           <div class="value" id="ovIncome">RM0.00</div>
         </div>
         <div class="overall-item">
-          <div class="label">Total Expenses</div>
+          <div class="label">Total Commitments</div>
           <div class="value" id="ovExpenses">RM0.00</div>
         </div>
         <div class="overall-item">
-          <div class="label">Total Expenses Dibayar</div>
+          <div class="label">Total Commitments Dibayar</div>
           <div class="value" id="ovPaid">RM0.00</div>
         </div>
         <div class="overall-item">
-          <div class="label">Total Expenses Belum Dibayar</div>
+          <div class="label">Total Commitments Belum Dibayar</div>
           <div class="value" id="ovOutstanding">RM0.00</div>
         </div>
         <div class="overall-item">
@@ -1312,6 +1564,18 @@
     var d = new Date();
     return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
   }
+  // Commitment due date: "YYYY-MM-DD" string or null. Display only — never
+  // used in any balance or payment calculation.
+  function isDueDate(v){ return typeof v === "string" && /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(v); }
+  function daysBetween(fromIso, toIso){
+    var a = Date.UTC(+fromIso.slice(0, 4), +fromIso.slice(5, 7) - 1, +fromIso.slice(8, 10));
+    var b = Date.UTC(+toIso.slice(0, 4), +toIso.slice(5, 7) - 1, +toIso.slice(8, 10));
+    return Math.round((b - a) / 86400000);
+  }
+  function formatDueDate(iso){
+    if(!isDueDate(iso)) return "";
+    return parseInt(iso.slice(8, 10), 10) + " " + MONTH_SHORT[parseInt(iso.slice(5, 7), 10) - 1] + " " + iso.slice(0, 4);
+  }
 
   // Active months are now derived from the saved data (state.months keys,
   // sorted) instead of a fixed list, so a deleted month stays deleted and the
@@ -1338,14 +1602,19 @@
 
   var MOVE_UI = {
     rhb:     { listId: "rhbWithdrawalList",   emptyId: "emptyRhbWithdrawals",   defaultDir: "out",
+               placeholder: "Keterangan (cth: bayar sewa, pindah ke Maybank)",
                dirOptions: [{ value: "out", text: "⬇️ Keluar" }, { value: "in", text: "⬆️ Masuk" }] },
     maybank: { listId: "maybankMovementList", emptyId: "emptyMaybankMovements", defaultDir: "in", noLink: true,
+               placeholder: "Keterangan (cth: gaji, makan, pindahan dari RHB)",
                dirOptions: [{ value: "in", text: "➕ Masuk" }, { value: "out", text: "➖ Keluar" }] },
     asnb:    { listId: "asnbList", emptyId: "emptyAsnb", defaultDir: "in", noLink: true,
+               placeholder: "Keterangan (cth: simpanan bulanan, pengeluaran)",
                dirOptions: [{ value: "in", text: "⬆️ Masuk" }, { value: "out", text: "⬇️ Keluar" }] },
     tng:     { listId: "tngList",  emptyId: "emptyTng",  defaultDir: "in", noLink: true,
+               placeholder: "Keterangan (cth: reload, tol, parking)",
                dirOptions: [{ value: "in", text: "⬆️ Masuk" }, { value: "out", text: "⬇️ Keluar" }] },
     sp:      { listId: "spList",   emptyId: "emptySp",   defaultDir: "in", noLink: true,
+               placeholder: "Keterangan (cth: top-up, tabung kecemasan)",
                dirOptions: [{ value: "in", text: "⬆️ Masuk" }, { value: "out", text: "⬇️ Keluar" }] }
   };
 
@@ -1371,7 +1640,7 @@
     keys = keys || defaultMonthKeys();
     var months = {};
     keys.forEach(function(k){ months[k] = emptyMonth(); });
-    return { schemaVersion: SCHEMA_VERSION, selectedMonth: keys[0], months: months };
+    return { schemaVersion: SCHEMA_VERSION, selectedMonth: keys[0], months: months, tickLinkedV2: true };
   }
 
   function newId(prefix){
@@ -1463,6 +1732,9 @@
           if(typeof e.paid !== "boolean") e.paid = false;
           if(typeof e.name !== "string") e.name = "";
           if(typeof e.amount !== "number" || isNaN(e.amount)) e.amount = 0;
+          // Optional due date (additive field). Older commitments simply have
+          // none; the existing "date" (date logged) is left untouched.
+          if(!isDueDate(e.dueDate)) e.dueDate = null;
         });
         if(!Array.isArray(mo.rhbWithdrawals)) mo.rhbWithdrawals = [];
         mo.rhbWithdrawals.forEach(function(w){
@@ -1501,6 +1773,25 @@
           normalizeMovements(mo[lk], "in", mo.expenses);
         });
       });
+
+      // One-time compatibility step for the new tick meaning. Before, a tick on
+      // a LINKED expense was ignored (and couldn't be changed in the UI). So
+      // that old data keeps exactly the same totals, such stale ticks are
+      // cleared once; the old value is kept in legacyLinkedPaidTick.
+      if(!parsed.tickLinkedV2){
+        keys.forEach(function(k){
+          var mo = parsed.months[k];
+          var linkedIds = {};
+          MOVE_ACCOUNTS.forEach(function(a){
+            if(!canLink(a.key)) return;
+            mo[a.listKey].forEach(function(x){ if(x.linkedExpenseId) linkedIds[x.linkedExpenseId] = true; });
+          });
+          mo.expenses.forEach(function(e){
+            if(e.paid && linkedIds[e.id]){ e.legacyLinkedPaidTick = true; e.paid = false; }
+          });
+        });
+        parsed.tickLinkedV2 = true;
+      }
 
       if(!parsed.selectedMonth || !isMonthKey(parsed.selectedMonth) || !parsed.months[parsed.selectedMonth]){
         parsed.selectedMonth = keys[0];
@@ -1584,10 +1875,13 @@
   //    exactly what those movements add up to (Keluar minus Masuk per account,
   //    never below zero), capped at the expense amount. Anything above the
   //    amount is reported as an overpayment warning and NOT counted as paid.
-  //    For linked expenses the manual paid tick is ignored, so the amount is
-  //    never counted twice (tick + movement).
-  //  • An expense with NO linked movement uses the paid tick as before:
-  //    ticked = fully paid, assumed to come out of the RHB reserve.
+  //  • The paid tick means "this expense is fully paid". It only ever counts
+  //    the part NOT already covered by linked movements:
+  //        manual (tick) portion = expense amount − linked payments (≥ 0)
+  //    so linked + tick can never exceed the expense amount, and a payment is
+  //    never counted twice. With no links, ticking = the whole amount (as
+  //    before). Unticking removes only the manual portion; links still count.
+  //    The manual portion is assumed to come out of the RHB reserve.
   function calcExpenses(monthData){
     var linkNet = {};   // expenseId -> { accountKey: net out }
     var linkMoves = {}; // expenseId -> [ { account, id, name, amount, direction } ]
@@ -1620,7 +1914,8 @@
         remaining -= use;
       });
       var paidLinked = r2(amount - remaining);
-      var paidTick = (!linked && e.paid) ? amount : 0;
+      // tick covers only what linked movements haven't (0 if fully covered)
+      var paidTick = e.paid ? r2(Math.max(remaining, 0)) : 0;
       var paid = r2(paidLinked + paidTick);
       var outstanding = r2(Math.max(amount - paid, 0));
       var overpaid = r2(Math.max(linkedSum - amount, 0));
@@ -1964,17 +2259,8 @@
       paidBtn.className = "paid-checkbox";
       paidBtn.setAttribute("aria-label", "Tandakan dah bayar");
       paidBtn.addEventListener("click", function(){
-        var info = calcExpenses(monthData).info[expense.id];
-        if(info && info.linked){
-          openModal(
-            "Status ikut pergerakan yang di-link",
-            "\"" + (expense.name || "Expense ini") + "\" dah di-link ke pergerakan akaun, jadi status bayaran dikira dari pergerakan tu (" +
-              formatRM(info.paid) + " / " + formatRM(info.amount) + " dibayar).\n\nUntuk tukar, ubah jumlah pergerakan yang di-link atau buang link-nya.",
-            null,
-            { hideConfirm: true, cancelText: "OK" }
-          );
-          return;
-        }
+        // Tick = confirm fully paid (only the unpaid remainder is added).
+        // Untick = remove that manual portion; linked movements still count.
         expense.paid = !expense.paid;
         saveState();
         renderCalculations();
@@ -1982,7 +2268,7 @@
 
       var nameInput = document.createElement("input");
       nameInput.type = "text";
-      nameInput.placeholder = "Expense name";
+      nameInput.placeholder = "Commitment name";
       nameInput.value = expense.name;
       nameInput.addEventListener("input", function(){
         expense.name = nameInput.value;
@@ -2012,7 +2298,7 @@
 
       var delBtn = document.createElement("button");
       delBtn.className = "del-btn";
-      delBtn.setAttribute("aria-label", "Delete expense");
+      delBtn.setAttribute("aria-label", "Delete commitment");
       delBtn.textContent = "✕";
       delBtn.addEventListener("click", function(){
         var monthObj = state.months[state.selectedMonth];
@@ -2028,6 +2314,53 @@
         }
       });
 
+      // Due date row (optional). Changing it only saves + re-renders; it never
+      // touches amount, paid tick, links or any balance.
+      var dueRow = document.createElement("div");
+      dueRow.className = "expense-due";
+      var dueLabel = document.createElement("span");
+      dueLabel.className = "due-label";
+      dueLabel.textContent = "📅 Due";
+      var dueWrap = document.createElement("div");
+      dueWrap.className = "due-input-wrap";
+      var dueInput = document.createElement("input");
+      dueInput.type = "date";
+      dueInput.setAttribute("aria-label", "Due date");
+      dueInput.value = isDueDate(expense.dueDate) ? expense.dueDate : "";
+      var dueClear = document.createElement("button");
+      dueClear.type = "button";
+      dueClear.className = "due-clear";
+      dueClear.setAttribute("aria-label", "Buang due date");
+      dueClear.textContent = "✕";
+      function syncDueUi(){
+        var has = isDueDate(expense.dueDate);
+        dueInput.classList.toggle("is-empty", !has);
+        dueClear.hidden = !has;
+      }
+      function onDueChange(){
+        var v = dueInput.value;
+        var next = isDueDate(v) ? v : null;
+        if(next === (isDueDate(expense.dueDate) ? expense.dueDate : null)) return;
+        expense.dueDate = next;
+        syncDueUi();
+        saveState();
+        renderCalculations();
+      }
+      dueInput.addEventListener("input", onDueChange);
+      dueInput.addEventListener("change", onDueChange);
+      dueClear.addEventListener("click", function(){
+        dueInput.value = "";
+        onDueChange();
+      });
+      syncDueUi();
+      var dueBadge = document.createElement("span");
+      dueBadge.className = "due-badge";
+      dueWrap.appendChild(dueInput);
+      dueWrap.appendChild(dueClear);
+      dueRow.appendChild(dueLabel);
+      dueRow.appendChild(dueWrap);
+      dueRow.appendChild(dueBadge);
+
       var status = document.createElement("div");
       status.className = "expense-status";
 
@@ -2035,6 +2368,7 @@
       row.appendChild(nameInput);
       row.appendChild(amountWrap);
       row.appendChild(delBtn);
+      row.appendChild(dueRow);
       row.appendChild(status);
       list.appendChild(row);
     });
@@ -2043,9 +2377,41 @@
   // Refresh paid ticks / status lines in place (keeps keyboard focus)
   function updateExpenseStatuses(monthData, calc){
     var info = calc.ex.info;
+    var today = todayISO();
+    var expById = {};
+    monthData.expenses.forEach(function(e){ expById[e.id] = e; });
     document.querySelectorAll("#expenseList .expense-row").forEach(function(row){
       var i = info[row.getAttribute("data-exp-id")];
       if(!i) return;
+
+      // Due-date badge (display only). Paid commitments never show overdue.
+      var exp = expById[row.getAttribute("data-exp-id")];
+      var badge = row.querySelector(".due-badge");
+      var due = exp && isDueDate(exp.dueDate) ? exp.dueDate : null;
+      var overdue = false;
+      if(badge){
+        badge.className = "due-badge";
+        badge.textContent = "";
+        if(due){
+          if(i.status === "paid"){
+            badge.classList.add("due-paid");
+            badge.textContent = "✓ Paid";
+          } else if(due < today){
+            overdue = true;
+            badge.classList.add("due-overdue");
+            var late = daysBetween(due, today);
+            badge.textContent = "⚠️ Overdue" + (late > 0 ? " · " + late + " hari" : "");
+          } else if(due === today){
+            badge.classList.add("due-today");
+            badge.textContent = "⏰ Due today";
+          } else {
+            badge.classList.add("due-upcoming");
+            badge.textContent = "Due " + formatDueDate(due);
+          }
+        }
+      }
+      row.classList.toggle("is-overdue", overdue);
+
       var box = row.querySelector(".paid-checkbox");
       var st = row.querySelector(".expense-status");
       row.classList.toggle("is-paid", i.status === "paid");
@@ -2053,14 +2419,20 @@
       box.classList.toggle("partial", i.status === "partial");
       box.classList.toggle("linked", i.linked);
       box.textContent = i.status === "paid" ? "✓" : (i.status === "partial" ? "–" : "");
-      box.title = i.linked ? "Status ikut pergerakan yang di-link" : "Tandakan dah bayar";
+      box.title = (i.linked && i.paidTick <= 0 && i.status === "paid") ? "Lunas ikut pergerakan yang di-link"
+        : (i.paidTick > 0 ? "Tanda lunas (klik untuk buang)" : "Tandakan dah bayar");
 
       st.className = "expense-status" + (i.status === "paid" ? " st-paid" : (i.status === "partial" ? " st-partial" : ""));
       st.innerHTML = "";
+      if(i.status === "partial"){
+        st.appendChild(document.createTextNode("Dibayar " + formatRM(i.paid) + " · Baki " + formatRM(i.outstanding)));
+      } else if(i.status === "paid" && i.paidLinked > 0 && i.paidTick > 0){
+        st.appendChild(document.createTextNode("Lunas · " + formatRM(i.paidLinked) + " ikut link + " + formatRM(i.paidTick) + " ditanda"));
+      }
       if(i.overpaid > 0){
         var over = document.createElement("span");
         over.className = "over";
-        over.textContent = "⚠️ Bayaran yang di-link melebihi expense sebanyak " + formatRM(i.overpaid) + " — lebihan tak dikira sebagai bayaran expense.";
+        over.textContent = "⚠️ Bayaran yang di-link melebihi commitment sebanyak " + formatRM(i.overpaid) + " — lebihan tak dikira sebagai bayaran commitment.";
         st.appendChild(over);
       }
     });
@@ -2090,7 +2462,7 @@
     sel.innerHTML = "";
     var noneOpt = document.createElement("option");
     noneOpt.value = "";
-    noneOpt.textContent = "🔗 link ke expense";
+    noneOpt.textContent = "Pilih commitment…";
     sel.appendChild(noneOpt);
     monthData.expenses.forEach(function(exp){
       var o = document.createElement("option");
@@ -2099,6 +2471,50 @@
       sel.appendChild(o);
     });
     sel.value = current;
+  }
+
+  // Linked-commitment chip on a movement card (display only).
+  function fillLinkChip(chip, monthData, info){
+    var acct = moveAccount(chip.getAttribute("data-account"));
+    var mv = acct ? (monthData[acct.listKey] || []).find(function(x){ return x.id === chip.getAttribute("data-tx"); }) : null;
+    var exp = mv && mv.linkedExpenseId ? monthData.expenses.find(function(e){ return e.id === mv.linkedExpenseId; }) : null;
+    chip.innerHTML = "";
+    chip.hidden = !exp;
+    if(!exp) return;
+    var i = info[exp.id] || { paidLinked: 0, amount: num(exp.amount), outstanding: num(exp.amount), status: "unpaid" };
+
+    var main = document.createElement("div");
+    main.className = "mc-chip-main";
+    var name = document.createElement("div");
+    name.className = "mc-chip-name";
+    name.textContent = "🔗 " + (exp.name || "(Tiada nama)");
+    name.title = exp.name || "";
+    var meta = document.createElement("div");
+    meta.className = "mc-chip-meta";
+    var linkedPart = document.createElement("span");
+    linkedPart.textContent = "Link " + formatRM(i.paidLinked) + " / " + formatRM(i.amount);
+    meta.appendChild(linkedPart);
+    if(i.outstanding > 0){
+      var remPart = document.createElement("span");
+      remPart.className = "mc-chip-rem";
+      remPart.textContent = "Baki " + formatRM(i.outstanding);
+      meta.appendChild(remPart);
+    }
+    main.appendChild(name);
+    main.appendChild(meta);
+
+    var unlink = document.createElement("button");
+    unlink.type = "button";
+    unlink.className = "mc-chip-unlink";
+    unlink.setAttribute("aria-label", "Buang link");
+    unlink.title = "Buang link";
+    unlink.textContent = "Unlink";
+    chip.appendChild(main);
+    chip.appendChild(unlink);
+  }
+
+  function refreshLinkChips(monthData, calc){
+    document.querySelectorAll(".mc-chip").forEach(function(chip){ fillLinkChip(chip, monthData, calc.ex.info); });
   }
 
   function refreshLinkSelects(monthData, calc){
@@ -2119,27 +2535,17 @@
     list.innerHTML = "";
     empty.style.display = entries.length === 0 ? "block" : "none";
 
-    entries.forEach(function(m){
+    entries.forEach(function(m, index){
+      // Movement card. Keeps the "withdrawal-row" class (used for focus on add).
       var row = document.createElement("div");
-      row.className = "withdrawal-row";
-
-      var top = document.createElement("div");
-      top.className = "wd-top";
-
-      var nameInput = document.createElement("input");
-      nameInput.type = "text";
-      nameInput.placeholder = " ";
-      nameInput.value = m.name;
-      nameInput.addEventListener("input", function(){
-        m.name = nameInput.value;
-        saveState();
-        renderCalculations();
-      });
+      row.className = "withdrawal-row move-card dir-" + m.direction;
 
       var delBtn = document.createElement("button");
-      delBtn.className = "del-btn";
+      delBtn.type = "button";
+      delBtn.className = "mc-del";
       delBtn.setAttribute("aria-label", "Padam catatan");
-      delBtn.textContent = "✕";
+      delBtn.title = "Padam catatan";
+      delBtn.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>';
       delBtn.addEventListener("click", function(){
         var monthObj = state.months[monthKey];
         var idx = monthObj[acct.listKey].findIndex(function(x){ return x.id === m.id; });
@@ -2152,15 +2558,27 @@
           renderCalculations();
         }
       });
+      // line 1: description + delete · line 2: type + amount · line 3: receipt
+      var line1 = document.createElement("div");
+      line1.className = "mc-line mc-line1";
+      var fields = document.createElement("div");
+      fields.className = "mc-line mc-fields";
 
-      top.appendChild(nameInput);
-      top.appendChild(delBtn);
-
-      var bottom = document.createElement("div");
-      bottom.className = "wd-bottom";
+      var nameInput = document.createElement("input");
+      nameInput.type = "text";
+      nameInput.className = "mc-control mc-desc";
+      nameInput.placeholder = ui.placeholder || "Keterangan (cth: pindahan, bayaran)";
+      nameInput.setAttribute("aria-label", "Keterangan");
+      nameInput.value = m.name;
+      nameInput.addEventListener("input", function(){
+        m.name = nameInput.value;
+        saveState();
+        renderCalculations();
+      });
 
       var dirSelect = document.createElement("select");
-      dirSelect.className = "pocket-select dir-" + m.direction;
+      dirSelect.className = "pocket-select mc-control mc-select dir-" + m.direction;
+      dirSelect.setAttribute("aria-label", "Jenis pergerakan");
       ui.dirOptions.forEach(function(opt){
         var o = document.createElement("option");
         o.value = opt.value;
@@ -2170,13 +2588,15 @@
       dirSelect.value = m.direction;
       dirSelect.addEventListener("change", function(){
         m.direction = dirSelect.value;
-        dirSelect.className = "pocket-select dir-" + m.direction;
+        dirSelect.className = "pocket-select mc-control mc-select dir-" + m.direction;
+        row.classList.remove("dir-in", "dir-out");
+        row.classList.add("dir-" + m.direction);
         saveState();
         renderCalculations();
       });
 
       var amountWrap = document.createElement("div");
-      amountWrap.className = "amount-wrap";
+      amountWrap.className = "mc-control mc-amount";
       var amountLabel = document.createElement("span");
       amountLabel.textContent = "RM";
       var amountInput = document.createElement("input");
@@ -2185,6 +2605,7 @@
       amountInput.step = "0.01";
       amountInput.min = "0";
       amountInput.placeholder = "0.00";
+      amountInput.setAttribute("aria-label", "Amaun (RM)");
       amountInput.value = m.amount === 0 ? "" : m.amount;
       amountInput.addEventListener("input", function(){
         var val = parseFloat(amountInput.value);
@@ -2195,37 +2616,90 @@
       amountWrap.appendChild(amountLabel);
       amountWrap.appendChild(amountInput);
 
-      bottom.appendChild(dirSelect);
-      bottom.appendChild(amountWrap);
+      line1.appendChild(nameInput);
+      line1.appendChild(delBtn);
+      fields.appendChild(dirSelect);
+      fields.appendChild(amountWrap);
 
-      // Link row: optional link to an expense + receipt controls
-      var linkRow = document.createElement("div");
-      linkRow.className = "wd-link-row";
+      var foot = document.createElement("div");
+      foot.className = "mc-line mc-foot";
 
+      // Optional link to a commitment (RHB only).
+      //  • row 3 shows a small "Link" button (left) and the receipt action (right)
+      //  • clicking it reveals the selector in its own full-width row
+      //  • once linked, a compact chip below the fields shows the commitment,
+      //    linked / total, remaining, and an unlink action
+      var chip = null, picker = null;
       if(!ui.noLink){
       var linkSelect = document.createElement("select");
-      linkSelect.className = "pocket-select link-select";
+      linkSelect.className = "pocket-select link-select mc-control mc-select mc-link-select";
+      linkSelect.setAttribute("aria-label", "Link ke commitment");
       linkSelect.setAttribute("data-current", m.linkedExpenseId || "");
       fillLinkSelect(linkSelect, monthData, info);
+
+      var linkBtn = document.createElement("button");
+      linkBtn.type = "button";
+      linkBtn.className = "mc-link-btn";
+      linkBtn.textContent = "🔗 Link Commitment";
+
+      picker = document.createElement("div");
+      picker.className = "mc-line mc-picker";
+      picker.hidden = true;
+      var pickerCancel = document.createElement("button");
+      pickerCancel.type = "button";
+      pickerCancel.className = "mc-picker-cancel";
+      pickerCancel.textContent = "Batal";
+      picker.appendChild(linkSelect);
+      picker.appendChild(pickerCancel);
+
+      chip = document.createElement("div");
+      chip.className = "mc-line mc-chip";
+      chip.setAttribute("data-account", accountKey);
+      chip.setAttribute("data-tx", m.id);
+
+      var syncLinkUi = function(){
+        linkBtn.hidden = !!m.linkedExpenseId || !picker.hidden;
+        fillLinkChip(chip, monthData, calcExpenses(monthData).info);
+      };
+
       linkSelect.addEventListener("change", function(){
         m.linkedExpenseId = linkSelect.value || null;
         linkSelect.setAttribute("data-current", m.linkedExpenseId || "");
         saveState();
+        picker.hidden = true;
+        syncLinkUi();
         renderCalculations();
         if(m.linkedExpenseId){
           var i = calcExpenses(monthData).info[m.linkedExpenseId];
           if(i && i.overpaid > 0){
             openModal(
-              "⚠️ Bayaran melebihi expense",
-              "Jumlah pergerakan yang di-link ke expense ini dah melebihi amaun expense sebanyak " + formatRM(i.overpaid) +
-                ".\n\nExpense hanya dikira " + formatRM(i.amount) + " — lebihan tak dikira sebagai bayaran expense, tapi baki akaun masih ikut pergerakan sebenar.",
+              "⚠️ Bayaran melebihi commitment",
+              "Jumlah pergerakan yang di-link ke commitment ini dah melebihi amaun commitment sebanyak " + formatRM(i.overpaid) +
+                ".\n\nCommitment hanya dikira " + formatRM(i.amount) + " — lebihan tak dikira sebagai bayaran commitment, tapi baki akaun masih ikut pergerakan sebenar.",
               null,
               { hideConfirm: true, cancelText: "OK" }
             );
           }
         }
       });
-      linkRow.appendChild(linkSelect);
+      linkBtn.addEventListener("click", function(){
+        fillLinkSelect(linkSelect, monthData, calcExpenses(monthData).info);
+        picker.hidden = false;
+        syncLinkUi();
+        linkSelect.focus();
+      });
+      pickerCancel.addEventListener("click", function(){
+        picker.hidden = true;
+        syncLinkUi();
+      });
+      // unlink = choose "no commitment" in the same selector (same handler/logic)
+      chip.addEventListener("click", function(e){
+        if(!e.target.closest(".mc-chip-unlink")) return;
+        linkSelect.value = "";
+        linkSelect.dispatchEvent(new Event("change"));
+      });
+      syncLinkUi();
+      foot.appendChild(linkBtn);
       }
 
       var receiptCtrl = document.createElement("div");
@@ -2234,11 +2708,13 @@
       receiptCtrl.setAttribute("data-account", accountKey);
       receiptCtrl.setAttribute("data-tx", m.id);
       fillReceiptControl(receiptCtrl);
-      linkRow.appendChild(receiptCtrl);
+      foot.appendChild(receiptCtrl);
 
-      row.appendChild(top);
-      row.appendChild(bottom);
-      row.appendChild(linkRow);
+      row.appendChild(line1);
+      row.appendChild(fields);
+      if(chip) row.appendChild(chip);
+      if(picker) row.appendChild(picker);
+      row.appendChild(foot);
       list.appendChild(row);
     });
   }
@@ -2267,11 +2743,12 @@
     if(Receipts.has(key)){
       var chip = document.createElement("span");
       chip.className = "receipt-chip";
-      chip.textContent = "✓ Receipt Saved";
+      chip.textContent = "✓ Receipt saved ·";
       var reviewBtn = document.createElement("button");
       reviewBtn.type = "button";
       reviewBtn.className = "receipt-btn review";
-      reviewBtn.textContent = "Review Receipt";
+      reviewBtn.setAttribute("aria-label", "View Receipt");
+      reviewBtn.textContent = "View";
       reviewBtn.addEventListener("click", function(){ openReceiptModal(monthKey, accountKey, txId); });
       ctrl.appendChild(chip);
       ctrl.appendChild(reviewBtn);
@@ -2281,12 +2758,12 @@
     // <label> wrapping a file input: on phones this offers camera OR gallery
     var label = document.createElement("label");
     label.className = "receipt-btn";
-    label.appendChild(document.createTextNode("📷 Snap Receipt"));
+    label.appendChild(document.createTextNode("📎 Add Receipt"));
     var input = document.createElement("input");
     input.type = "file";
     input.accept = "image/*";
     input.className = "receipt-file";
-    input.setAttribute("aria-label", "Snap Receipt");
+    input.setAttribute("aria-label", "Add Receipt");
     input.addEventListener("change", function(){
       var file = input.files && input.files[0];
       if(!file) return;
@@ -2390,7 +2867,7 @@
     document.getElementById("expenseTotal").textContent = formatRM(calc.expensesReserved);
     var stillNeeded = Math.max(calc.expensesStillNeeded, 0);
     document.getElementById("reserveBanner").textContent =
-      "🔴 Need " + formatRM(stillNeeded) + " in RHB for Unpaid/Unreleased Expenses";
+      "🔴 Need " + formatRM(stillNeeded) + " in RHB for Unpaid/Unreleased Commitments";
     updateExpenseStatuses(monthData, calc);
 
     document.getElementById("rhbExpensesReserved").textContent = formatRM(Math.max(calc.expensesStillNeeded, 0));
@@ -2417,6 +2894,7 @@
     });
 
     refreshLinkSelects(monthData, calc);
+    refreshLinkChips(monthData, calc);
     renderOverallSummary();
     renderAccountTotals();
   }
@@ -2431,7 +2909,7 @@
     var expOverBanner = document.getElementById("rhbExpensesOverBanner");
     if(calc.expensesOverBy > 0){
       expOverBanner.style.display = "block";
-      document.getElementById("rhbExpensesOverAmount").textContent = "⚠️ Expenses Reserved lebih guna " + formatRM(calc.expensesOverBy);
+      document.getElementById("rhbExpensesOverAmount").textContent = "⚠️ Commitments Reserved lebih guna " + formatRM(calc.expensesOverBy);
     } else {
       expOverBanner.style.display = "none";
     }
@@ -2872,15 +3350,15 @@
     S.push([]);
     S.push([B("INCOME & EXPENSES"), "", ""]);
     S.push(["Income", M(calc.income), ""]);
-    S.push(["Total Expenses (each counted once)", MB(calc.expensesReserved), mo.expenses.length + " expense(s)"]);
-    S.push(["Expenses Paid", M(calc.expensesPaid), calc.ex.totals.paidCount + " fully paid"]);
+    S.push(["Total Commitments (each counted once)", MB(calc.expensesReserved), mo.expenses.length + " commitment(s)"]);
+    S.push(["Commitments Paid", M(calc.expensesPaid), calc.ex.totals.paidCount + " fully paid"]);
     MOVE_ACCOUNTS.forEach(function(a){
       if(calc.paidByAccount[a.key] > 0) S.push(["   via linked " + a.name + " movements", M(calc.paidByAccount[a.key]), ""]);
     });
-    if(calc.paidTick > 0) S.push(["   via paid tick (assumed from RHB)", M(calc.paidTick), "Not linked to a movement"]);
-    S.push(["Expenses Outstanding (Unpaid)", MB(calc.expensesStillNeeded), ""]);
+    if(calc.paidTick > 0) S.push(["   via paid tick (assumed from RHB)", M(calc.paidTick), "Manual portion only — never includes linked payments"]);
+    S.push(["Commitments Outstanding (Unpaid)", MB(calc.expensesStillNeeded), ""]);
     if(calc.overpaidTotal > 0){
-      S.push(["⚠️ Linked payments above expense amount", M(calc.overpaidTotal),
+      S.push(["⚠️ Linked payments above commitment amount", M(calc.overpaidTotal),
         calc.ex.overpaidList.map(function(o){ return o.name + " +" + formatRM(o.over); }).join("; ")]);
     }
     S.push([]);
@@ -2900,7 +3378,7 @@
     S.push(["Baki Maybank (bank, entered)", calc.hasBalanceEntry ? M(calc.maybankCurrentBalance) : "Not entered",
       calc.hasBalanceEntry ? "Difference: " + formatRM(calc.maybankReconcileDiff) : ""]);
     if(calc.hasBalanceEntry){
-      S.push(["Anggaran Dah Dibelanjakan (other spending)", M(calc.maybankSpentEstimate), "Excludes expenses paid from Maybank"]);
+      S.push(["Anggaran Dah Dibelanjakan (other spending)", M(calc.maybankSpentEstimate), "Excludes commitments paid from Maybank"]);
     }
     S.push([]);
     S.push([B("OTHER ACCOUNTS"), "", ""]);
@@ -2928,33 +3406,33 @@
     });
 
     // Expenses
-    var E = [[H("Expense ID"), H("Date Logged"), H("Expense"), H("Amount (RM)"), H("Status"), H("Paid Tick")]
+    var E = [[H("Commitment ID"), H("Date Logged"), H("Due Date"), H("Commitment"), H("Amount (RM)"), H("Status"), H("Paid Tick")]
       .concat(LINK_ACCOUNTS.map(function(a){ return H("Paid via " + a.name + " link"); }))
       .concat([H("Paid via Tick (RHB)"), H("Total Paid"), H("Outstanding"), H("Linked Overpayment"), H("Linked Movements")])];
     mo.expenses.forEach(function(e){
       var i = info[e.id];
       var statusText = i.status === "paid" ? "Paid" : (i.status === "partial" ? "Partially paid" : "Unpaid");
-      E.push([e.id, e.date || "", e.name || "(Tiada nama)", M(i.amount), statusText,
-        i.linked ? "(ignored — linked)" : (e.paid ? "Yes" : "No")]
+      E.push([e.id, e.date || "", isDueDate(e.dueDate) ? e.dueDate : "", e.name || "(Tiada nama)", M(i.amount), statusText,
+        e.paid ? (i.linked ? "Yes (remainder only)" : "Yes") : "No"]
         .concat(LINK_ACCOUNTS.map(function(a){ return M(i.paidBy[a.key]); }))
         .concat([M(i.paidTick), M(i.paid), M(i.outstanding), M(i.overpaid),
           i.moves.map(function(mv){ return moveAccount(mv.account).name + " " + mv.id + " " + (mv.direction === "in" ? "Masuk " : "Keluar ") + formatRM(mv.amount) + (mv.name ? " (" + mv.name + ")" : ""); }).join("; ")]));
     });
-    E.push([B("TOTAL"), "", "", MB(calc.expensesReserved), "", ""]
+    E.push([B("TOTAL"), "", "", "", MB(calc.expensesReserved), "", ""]
       .concat(LINK_ACCOUNTS.map(function(a){ return MB(calc.paidByAccount[a.key]); }))
       .concat([MB(calc.paidTick), MB(calc.expensesPaid), MB(calc.expensesStillNeeded), MB(calc.overpaidTotal), ""]));
 
     var sheets = [
       { name: "Monthly Summary", rows: S, widths: [44, 22, 50] },
       { name: "Income", rows: I, widths: [10, 12, 34, 18, 14, 34], freezeHeader: true },
-      { name: "Expenses", rows: E, widths: [11, 12, 28, 13, 15, 18, 16, 18, 16, 22, 16, 18, 13, 13, 18, 60], freezeHeader: true }
+      { name: "Commitments", rows: E, widths: [14, 12, 12, 28, 13, 15, 18, 16, 18, 16, 22, 16, 18, 13, 13, 18, 60], freezeHeader: true }
     ];
 
     // One sheet per account movement log
     var sheetNames = { rhb: "RHB Movements", maybank: "Maybank Movements", tng: "TNG Go+ Movements", sp: "ShopeePay Movements", asnb: "ASNB Movements" };
     MOVE_ACCOUNTS.forEach(function(a){
       var R = [[H("Transaction ID"), H("Date Logged"), H("Description"), H("Account"), H("Direction"), H("Amount (RM)"),
-        H("Effect on Balance (RM)"), H("Linked Expense ID"), H("Linked Expense"), H("Receipt"), H("Receipt Reference")]];
+        H("Effect on Balance (RM)"), H("Linked Commitment ID"), H("Linked Commitment"), H("Receipt"), H("Receipt Reference")]];
       mo[a.listKey].forEach(function(x){
         var linkId = canLink(a.key) ? x.linkedExpenseId : null;
         var linked = linkId ? expById[linkId] : null;
@@ -3080,7 +3558,7 @@
 
     document.getElementById("addExpenseBtn").addEventListener("click", function(){
       var monthData = state.months[state.selectedMonth];
-      monthData.expenses.push({ id: newId("exp"), name: "", amount: 0, paid: false, date: todayISO() });
+      monthData.expenses.push({ id: newId("exp"), name: "", amount: 0, paid: false, date: todayISO(), dueDate: null });
       saveState();
       renderExpenseList(monthData);
       renderCalculations();
@@ -3124,14 +3602,14 @@
       renderAll();
 
       var msg = linkedCount > 0
-        ? linkedCount + " pergerakan Keluar berjaya di-link ikut nama yang sepadan dengan expense (semua akaun)."
-        : "Tiada pergerakan baru yang sepadan untuk di-link. Semak nama entry vs nama expense.";
+        ? linkedCount + " pergerakan Keluar berjaya di-link ikut nama yang sepadan dengan commitment (semua akaun)."
+        : "Tiada pergerakan baru yang sepadan untuk di-link. Semak nama entry vs nama commitment.";
       if(skippedAmbiguous.length > 0){
-        msg += "\n\nAda " + skippedAmbiguous.length + " nama yang sepadan dengan lebih dari satu expense (link manual je untuk ni): " + skippedAmbiguous.join(", ") + ".";
+        msg += "\n\nAda " + skippedAmbiguous.length + " nama yang sepadan dengan lebih dari satu commitment (link manual je untuk ni): " + skippedAmbiguous.join(", ") + ".";
       }
       var over = calcExpenses(monthData).overpaidList;
       if(over.length){
-        msg += "\n\n⚠️ Bayaran link melebihi expense: " + over.map(function(o){ return o.name + " +" + formatRM(o.over); }).join(", ") + ". Semak kalau ada pergerakan yang sama di-link dua kali (contoh: pindahan RHB→Maybank dan bayaran dari Maybank).";
+        msg += "\n\n⚠️ Bayaran link melebihi commitment: " + over.map(function(o){ return o.name + " +" + formatRM(o.over); }).join(", ") + ". Semak kalau ada pergerakan yang sama di-link dua kali (contoh: pindahan RHB→Maybank dan bayaran dari Maybank).";
       }
       openModal("Auto-link selesai", msg, null, { hideConfirm: true, cancelText: "OK" });
     });
@@ -3150,7 +3628,7 @@
       var key = meta.key;
       openModal(
         "Reset " + meta.label + "?",
-        "Are you sure you want to reset this month's data? Income, expenses, RHB movements, Maybank movements, notes, ASNB, TNG Go+, ShopeePay Money+ and receipt photos for " + meta.label + " will be cleared. Other months are not affected.",
+        "Are you sure you want to reset this month's data? Income, commitments, RHB movements, Maybank movements, notes, ASNB, TNG Go+, ShopeePay Money+ and receipt photos for " + meta.label + " will be cleared. Other months are not affected.",
         function(){
           state.months[key] = emptyMonth();
           saveState();
@@ -3163,7 +3641,7 @@
     document.getElementById("resetAllBtn").addEventListener("click", function(){
       openModal(
         "Reset ALL data?",
-        "This will permanently erase income, expenses, RHB movements, Maybank movements, notes, ASNB, TNG Go+, ShopeePay Money+ and receipt photos for every month from " +
+        "This will permanently erase income, commitments, RHB movements, Maybank movements, notes, ASNB, TNG Go+, ShopeePay Money+ and receipt photos for every month from " +
           MONTHS[0].label + " to " + MONTHS[MONTHS.length - 1].label + ". This cannot be undone.",
         function(){
           // keep the current month window; ID counters keep counting up so a
@@ -3183,7 +3661,7 @@
       var receiptCount = Receipts.countForMonth(key);
       openModal(
         "Delete " + meta.label + "?",
-        "All of " + meta.label + "'s income, expenses, movements (RHB, Maybank, ASNB, TNG Go+, ShopeePay Money+), notes and " +
+        "All of " + meta.label + "'s income, commitments, movements (RHB, Maybank, ASNB, TNG Go+, ShopeePay Money+), notes and " +
           receiptCount + " receipt photo(s) will be permanently deleted. This cannot be undone.\n\n" +
           newMeta.label + " will be added as a new, empty month so 7 months stay active. Other months are not affected.\n\n" +
           "Tip: download this month to Excel first to keep a record.",
