@@ -341,6 +341,7 @@
   .hero-value{ font-size:40px; line-height:1.1; color:var(--ink); margin:6px 0 4px; }
   .hero-value.neg{ color:var(--neg); }
   .hero-note{ color:var(--ink-soft); opacity:1; }
+  .hero-note.neg{ color:var(--neg); font-weight:700; }
   .hero-split{ margin-top:12px; }
   .hero-split > div{ background:#fff; border-radius:var(--radius-md); }
   .hero-split span{ color:var(--ink-soft); opacity:1; }
@@ -1249,10 +1250,8 @@
     var ui = { openAccounts: false, openActivity: true, openSummary: false }; // remembers collapsible sections
     function accName(id){ var a = Store.accounts.get(id); return a ? a.name : "(deleted account)"; }
     function emptyNoAccounts(){
-      return '<div class="card"><div class="empty"><div class="big t-lavender">' + Icons.svg("wallet") + '</div><b>Welcome to Money Tracker</b><br>' +
-        'Start by adding the accounts you use — bank, e-wallet, cash or savings.<br>' +
-        '<button class="btn primary" data-act="add-account">' + Icons.svg("plus") + 'Create your first account</button><br>' +
-        '<button class="btn secondary" data-act="demo" style="margin-top:8px;">Try with demo data</button></div></div>';
+      return '<div class="card"><div class="empty"><div class="big t-peach">' + Icons.svg("wallet") + '</div><b>No accounts yet</b><br>' +
+        '<button class="btn primary" data-act="add-account">' + Icons.svg("plus") + 'Add account</button></div></div>';
     }
     function shortDate(iso){ var d = Util.fmtDate(iso); return d.slice(0, d.lastIndexOf(" ")); }
     function txRow(t){
@@ -1322,8 +1321,7 @@
         '<section class="hero">' +
           '<div class="hero-label">' + Icons.svg("wallet", 16) + 'Available to spend</div>' +
           '<div class="hero-value num' + (s.remainingAvailable < 0 ? " neg" : "") + '" id="dRemaining">' + Util.money(s.remainingAvailable) + '</div>' +
-          '<div class="hero-note">' + (s.remainingAvailable < 0 ? "Reserved bills are more than your spendable money." :
-            "Spendable accounts " + Util.money(s.availableBalance) + " minus reserved bills") + '</div>' +
+          (s.remainingAvailable < 0 ? '<div class="hero-note neg">Reserved bills exceed your spendable money.</div>' : '') +
           '<div class="hero-split">' +
             '<div><span>Actual balance</span><b class="num" id="dTotal">' + Util.money(s.totalBalance) + '</b></div>' +
             '<div><span>Reserved</span><b class="num" id="dPending">' + Util.money(s.pending) + '</b></div>' +
@@ -1341,7 +1339,7 @@
       var bills =
         '<div class="card"><h2>Reserved expenses <button class="link" data-goto="bills">All bills</button></h2>' +
           (s.billCount === 0
-            ? '<div class="empty" style="padding:10px 6px;">No bills planned for ' + Util.monthLabel(state.month) + '.</div><button class="add-btn" data-act="add-bill">' + Icons.svg("plus") + 'Add a bill</button>'
+            ? '<div class="empty" style="padding:8px 6px 2px;">No bills this month</div><button class="add-btn" data-act="add-bill">' + Icons.svg("plus") + 'Add bill</button>'
             : '<div class="sec-sub">' + s.billsPaidCount + ' of ' + s.billCount + ' paid · ' + Util.money(s.plannedPaid) + ' of ' + Util.money(s.planned) +
                 '<span class="pct">' + pct + '%</span></div>' +
               '<div class="progress"><span style="width:' + pct + '%"></span></div>' +
@@ -1355,7 +1353,7 @@
           '<span class="value' + (x.balance < 0 ? " neg" : "") + '">' + Util.money(x.balance) + '</span></div>';
       }).join("") + '<button class="add-btn" data-goto="accounts">Manage accounts</button>';
 
-      var activityBody = (recent.length ? recent.slice(0, 6).map(txRow).join("") : '<div class="empty" style="padding:8px;">No transactions in ' + Util.monthLabel(state.month) + ' yet.</div>') +
+      var activityBody = (recent.length ? recent.slice(0, 6).map(txRow).join("") : '<div class="empty" style="padding:8px;">No transactions</div>') +
         (recent.length > 6 ? '<button class="add-btn" data-goto="transactions">See all ' + recent.length + ' transactions</button>' : '<button class="add-btn" data-act="add-tx">' + Icons.svg("plus") + 'Add transaction</button>');
 
       var summaryBody =
@@ -1368,7 +1366,7 @@
         '<div class="row-line"><span class="label">Transfers (' + s.transferCount + ')</span><span class="value">' + Util.money(s.transfers) + '</span></div>' +
         '<div class="row-line"><span class="label">Deposits</span><span class="value">' + Util.money(s.deposits) + '</span></div>' +
         '<div class="row-line"><span class="label">Withdrawals</span><span class="value">' + Util.money(s.withdrawals) + '</span></div>' +
-        '<p class="muted" style="margin:6px 0 0;">Transfers, deposits and withdrawals move money between places — they are not income or expenses.</p>';
+        '';
 
       el.innerHTML =
         '<div class="col">' + hero + duo + bills + '</div>' +
@@ -1397,7 +1395,7 @@
       }).join("") + '</div>';
       if(!list.length){
         html += '<div class="card">';
-        html += '<div class="empty"><div class="big t-sky">' + Icons.svg("list") + '</div>No ' + (state.txFilter === "all" ? "" : "matching ") + 'transactions in ' + Util.monthLabel(state.month) + '.</div>';
+        html += '<div class="empty"><div class="big t-sky">' + Icons.svg("list") + '</div><b>No transactions</b></div>';
       } else {
         // group by date; daily income / expense totals (display only)
         var days = [], byDay = {};
@@ -1422,7 +1420,6 @@
       var s = Ledger.monthSummary(state.month);
       var bills = Store.bills.list().filter(function(b){ return Util.monthOf(b.dueDate) === state.month; })
         .sort(function(a, b){ return a.dueDate < b.dueDate ? -1 : (a.dueDate > b.dueDate ? 1 : a.name.localeCompare(b.name)); });
-      var unpaidEarlier = Store.bills.list().filter(function(b){ return Util.monthOf(b.dueDate) < state.month && Ledger.billStatus(b).remaining > 0; });
       var prevMonth = Util.addMonths(state.month, -1);
       var prevCount = Store.bills.list().filter(function(b){ return Util.monthOf(b.dueDate) === prevMonth; }).length;
       el.innerHTML =
@@ -1431,12 +1428,11 @@
           '<div class="stat t-lavender"><div class="top"><span class="ibadge sm">' + Icons.svg("receipt") + '</span>Planned</div><div class="val num">' + Util.money(s.planned) + '</div><small>' + s.billCount + ' bill(s)</small></div>' +
           '<div class="stat t-sky"><div class="top"><span class="ibadge sm">' + Icons.svg("clock") + '</span>Reserved</div><div class="val num" id="bPending">' + Util.money(s.pending) + '</div><small>still to pay</small></div>' +
         '</div>' +
-        (unpaidEarlier.length ? '<div class="warn">' + Icons.svg("alert") + '<span>' + unpaidEarlier.length + ' bill(s) from earlier months are still unpaid. Go back with ‹ to see them.</span></div>' : '') +
         '<div class="card"><h2>' + Util.monthLabel(state.month) + '</h2>' +
           (bills.length ? bills.map(billRow).join("") :
-            '<div class="empty"><div class="big t-lavender">' + Icons.svg("receipt") + '</div>No bills planned for ' + Util.monthLabel(state.month) + '.<br>Reserved bills lower “Available to spend” but don’t touch balances until paid.' +
-            (prevCount ? '<br><button class="btn secondary" data-act="copy-bills" style="margin-top:10px;">Copy ' + prevCount + ' bill(s) from ' + Util.monthLabel(prevMonth, true) + '</button>' : '') + '</div>') +
-          '<button class="add-btn" data-act="add-bill">' + Icons.svg("plus") + 'Add bill / reserved expense</button>' +
+            '<div class="empty"><div class="big t-lavender">' + Icons.svg("receipt") + '</div><b>No bills this month</b>' +
+            (prevCount ? '<br><button class="link-btn" data-act="copy-bills">Copy ' + prevCount + ' from ' + Util.monthLabel(prevMonth, true) + '</button>' : '') + '</div>') +
+          '<button class="add-btn" data-act="add-bill">' + Icons.svg("plus") + 'Add bill</button>' +
         '</div>';
     }
 
@@ -1480,13 +1476,12 @@
         '<div class="card"><h2>Export</h2>' +
           moreRow("mint", "download", "Excel — " + Util.monthLabel(state.month, true), "Summary, income, expenses, bills, movements", '<button class="btn small secondary" data-act="export-month">Download</button>') +
           moreRow("sky", "download", "Excel — all records", "Every month in one workbook", '<button class="btn small secondary" data-act="export-all">Download</button>') +
-          '<p class="muted" style="margin:8px 0 0;">Built in your browser — no internet needed. Receipt images aren’t included, only whether one exists.</p></div>' +
+          '</div>' +
         '<div class="card"><h2>Backup</h2>' +
           moreRow("lavender", "download", "Download backup", "This profile and its records as a .json file", '<button class="btn small secondary" data-act="backup">Save</button>') +
           moreRow("yellow", "upload", "Restore backup", "Replaces this profile’s records only", '<label class="btn small secondary pick" style="box-shadow:none;">Choose<input type="file" accept="application/json,.json" id="restoreInput"></label>') +
         '</div>' +
         '<div class="card"><h2>Data</h2>' +
-          moreRow("peach", "sparkle", "Demo data", "Try the app with sample records", '<button class="btn small secondary" data-act="demo">Load</button>') +
           ((Store.legacy() && !Profiles.legacyMigratedTo()) ? moreRow("sky", "upload", "Import earlier data", "Data saved before profiles (" + Store.legacy().counts + ")", '<button class="btn small secondary" data-act="import-legacy">Import</button>') : '') +
           moreRow("rose", "trash", "Delete this profile’s data", "Accounts, transactions, bills, receipts", '<button class="btn small ghost-danger" data-act="reset">Delete</button>') +
         '</div>' +
@@ -1634,10 +1629,8 @@
             var others = st.paid - (isEdit && t.billId === b.id ? Store.transactions.get(t.id).amount : 0);
             var amt = Util.parseAmount($("fAmount").value) || 0;
             var after = Util.r2(others + amt);
-            hint.textContent = after > b.amount
-              ? "⚠️ This makes " + Util.money(after) + " paid on a " + Util.money(b.amount) + " bill (" + Util.money(after - b.amount) + " over). The account is still charged the real amount."
-              : "Bill: " + Util.money(b.amount) + " · after this payment " + Util.money(after) + " paid, " + Util.money(b.amount - after) + " left.";
-            hint.style.color = after > b.amount ? "#b45309" : "";
+            hint.textContent = after > b.amount ? "This is " + Util.money(after - b.amount) + " more than the bill." : "";
+            hint.style.color = after > b.amount ? "var(--neg)" : "";
           }
           fType.addEventListener("change", syncType);
           $("fDate").addEventListener("change", function(){ if(fType.value === "expense") fillBills(); });
@@ -1826,9 +1819,8 @@
             '<div class="field"><label for="aType">Type</label><select id="aType">' + ACCOUNT_TYPES.map(function(t){ return '<option value="' + t.v + '"' + (t.v === a.type ? " selected" : "") + '>' + t.t + '</option>'; }).join("") + '</select></div>' +
             '<div class="field" data-field="opening"><label for="aOpen">Opening balance</label><div class="amount-input"><span>RM</span><input id="aOpen" inputmode="decimal" placeholder="0.00" value="' + (a.openingBalance || "") + '"></div><div class="err"></div></div>' +
           '</div>' +
-          (isEdit ? '<div class="info">Current balance: <b>' + Util.money(current) + '</b> (opening + ' + usage.tx + ' transaction(s)). It is always calculated, so it can’t be typed in.</div>' : '') +
+          (isEdit ? '<div class="row-line"><span class="label">Current balance</span><span class="value">' + Util.money(current) + '</span></div>' : '') +
           '<label class="row-line" style="cursor:pointer;"><span class="label">Count in “available” money</span><input type="checkbox" id="aAvail"' + (a.includeInAvailable ? " checked" : "") + ' style="width:20px;height:20px;"></label>' +
-          '<p class="muted" style="margin:0 0 10px;">Turn off for savings or investments you don’t want to spend.</p>' +
           (isEdit ? '<label class="row-line" style="cursor:pointer;"><span class="label">Archived (hidden from forms)</span><input type="checkbox" id="aArch"' + (a.archived ? " checked" : "") + ' style="width:20px;height:20px;"></label>' : '') +
           '<div class="sheet-actions">' + (isEdit ? '<button type="button" class="btn del" id="aDelete">Delete</button>' : '') +
             '<button type="button" class="btn secondary" data-cancel>Cancel</button><button type="submit" class="btn primary">' + (isEdit ? "Save" : "Create account") + '</button></div>' +
@@ -1957,7 +1949,7 @@
           title: "Restore into “" + p.name + "”?",
           message: "This replaces ALL of " + p.name + "’s accounts, transactions and bills with the backup (" + data.accounts.length + " accounts, " +
             data.transactions.length + " transactions, " + (data.bills || []).length + " bills)." + (from ? "\n\n" + from : "") +
-            "\n\nOnly your profile changes. Your name and photo stay as they are.\n\nTip: download a backup first.",
+            "\n\nDownload a backup first if you need your current data.",
           confirmText: "Replace this profile’s data",
           onConfirm: function(){ Store.replaceAll(data); toast("Backup restored into " + p.name); render(); }
         });
@@ -1965,44 +1957,6 @@
       fr.readAsText(file);
     }
 
-    /* ---------- Demo data (optional; generic names) ---------- */
-    function loadDemo(){
-      function go(){
-        var m = Util.currentMonth(), p = Util.addMonths(m, -1);
-        var acc = {
-          bank: { id: Util.uid("acc_"), name: "Main Bank", type: "bank", openingBalance: 2500, includeInAvailable: true, archived: false, createdAt: new Date().toISOString() },
-          bills: { id: Util.uid("acc_"), name: "Bills Account", type: "bank", openingBalance: 300, includeInAvailable: true, archived: false, createdAt: new Date().toISOString() },
-          wallet: { id: Util.uid("acc_"), name: "E-Wallet", type: "ewallet", openingBalance: 80, includeInAvailable: true, archived: false, createdAt: new Date().toISOString() },
-          save: { id: Util.uid("acc_"), name: "Emergency Savings", type: "savings", openingBalance: 1500, includeInAvailable: false, archived: false, createdAt: new Date().toISOString() }
-        };
-        var d = { accounts: Object.keys(acc).map(function(k){ return acc[k]; }), transactions: [], bills: [], settings: Store.settings() }; // keeps the profile
-        function bill(name, amt, month, day, cat, a){ var b = { id: Util.uid("bill_"), name: name, amount: amt, dueDate: month + "-" + Util.pad(day), category: cat, accountId: a, receiptId: null, note: "" }; d.bills.push(b); return b; }
-        function tx(type, amt, month, day, a, extra){ var t = Object.assign({ id: Util.uid("tx_"), type: type, amount: amt, date: month + "-" + Util.pad(day), accountId: a, toAccountId: null, description: "", category: "", billId: null, receiptId: null, note: "", createdAt: new Date().toISOString() }, extra || {}); d.transactions.push(t); return t; }
-        [p, m].forEach(function(mm, i){
-          tx("income", 4200, mm, 1, acc.bank.id, { description: "Salary", category: "Salary" });
-          tx("transfer", 900, mm, 2, acc.bank.id, { toAccountId: acc.bills.id, description: "Money for bills" });
-          tx("transfer", 300, mm, 2, acc.bank.id, { toAccountId: acc.save.id, description: "Monthly saving" });
-          var rent = bill("Rent", 750, mm, 5, "Housing", acc.bills.id);
-          var net = bill("Internet", 129, mm, 12, "Phone & Internet", acc.bills.id);
-          var phone = bill("Phone plan", 40, mm, 15, "Phone & Internet", acc.bills.id);
-          bill("Car insurance", 210, mm, 25, "Insurance", acc.bank.id);
-          tx("expense", 750, mm, 5, acc.bills.id, { description: "Rent", category: "Housing", billId: rent.id });
-          tx("expense", 40, mm, 6, acc.bills.id, { description: "Phone plan", category: "Phone & Internet", billId: phone.id });
-          if(i === 0) tx("expense", 129, mm, 12, acc.bills.id, { description: "Internet", category: "Phone & Internet", billId: net.id });
-          tx("withdrawal", 100, mm, 8, acc.bank.id, { description: "ATM cash" });
-          tx("transfer", 50, mm, 9, acc.bank.id, { toAccountId: acc.wallet.id, description: "Top up e-wallet" });
-          tx("expense", 186.4, mm, 10, acc.bank.id, { description: "Groceries", category: "Food & Groceries" });
-          tx("expense", 32.5, mm, 11, acc.wallet.id, { description: "Toll & parking", category: "Transport" });
-        });
-        Store.replaceAll(d);
-        state.month = m;
-        toast("Demo data loaded");
-        setView("dashboard");
-      }
-      if(Store.accounts.list(true).length){
-        confirmSheet({ title: "Replace with demo data?", message: "Your current records will be replaced by demo data. Download a backup first if you want to keep them.", confirmText: "Load demo", onConfirm: go });
-      } else go();
-    }
     /* ---------- Bill checkbox: tick = record payment, untick = reverse ----------
        The bill itself never moves money. Ticking creates ONE expense transaction
        (linked by billId) for the amount still owed, from the bill's account.
@@ -2097,7 +2051,7 @@
       return s || "Profile";
     }
     function activeSlug(){ var p = Profiles.active(); return slug(p ? p.name : ""); }
-    var LOCAL_NOTICE = "Local prototype: profiles keep data separate in this browser, but they are not secure. There are no passwords, and anyone using this browser can open a profile by name.";
+    var LOCAL_NOTICE = "Local profiles aren’t password-protected. Anyone using this browser can open them.";
 
     function renderHeaderProfile(){
       var btn = $("headerAvatar"), p = Profiles.active();
@@ -2135,8 +2089,8 @@
             '<button type="submit" class="btn primary" style="width:100%;">Sign in</button>' +
           '</form>' : '') +
         '<button class="btn ' + (hasProfiles ? "secondary" : "primary") + '" style="width:100%;" data-act="create-profile">' + Icons.svg("plus") + 'Create local profile</button>' +
-        (legacy ? '<div class="info" style="margin-top:12px;">This browser also has Money Tracker data from before profiles (' + legacy.counts + '). It isn’t assigned to anyone. You can choose to import it when you create a profile, or later from More.</div>' : '') +
-        '<div class="warn" style="margin-top:12px;">' + Icons.svg("alert") + '<span>' + LOCAL_NOTICE + ' Real sign-in needs the Supabase backend.</span></div>' +
+        (legacy ? '<div class="info" style="margin-top:12px;">Earlier data found in this browser. You can import it when you create a profile.</div>' : '') +
+        '<div class="warn" style="margin-top:12px;">' + Icons.svg("alert") + '<span>' + LOCAL_NOTICE + '</span></div>' +
       '</div>';
     }
 
@@ -2147,7 +2101,6 @@
           '<div class="pc-text"><b>' + Util.esc(p.name) + '</b><small>Signed in · local profile</small></div>' +
           '<button class="btn small secondary" data-act="edit-profile">' + Icons.svg("pencil") + 'Edit Profile</button></div>' +
         '<button class="btn secondary" style="width:100%;margin-top:8px;" data-act="sign-out">Sign out</button>' +
-        '<p class="muted" style="margin:10px 0 0;font-size:12.5px;">' + LOCAL_NOTICE + '</p>' +
       '</div>';
     }
 
@@ -2223,9 +2176,7 @@
             '<div class="btn-row" style="flex:1;"><label class="pick">' + Icons.svg("camera") + 'Choose photo<input type="file" accept="image/*" id="pPhoto" aria-label="Choose profile photo"></label>' +
             '<button type="button" class="link-btn red" id="pRemovePhoto">Remove photo</button></div></div>' +
           '<div class="field" data-field="name"><label for="pName">Display name</label><input id="pName" maxlength="40" autocomplete="nickname" placeholder="e.g. Aisyah" value="' + Util.esc(existing ? existing.name : "") + '"><div class="err"></div></div>' +
-          (legacy ? '<label class="check-row"><input type="checkbox" id="pMigrate"><span><b>Import earlier data into this profile</b><small>' + legacy.counts +
-            ' saved in this browser before profiles. Only tick this if the data is yours. A copy is made; the original stays.</small></span></label>' : '') +
-          (isEdit ? '' : '<div class="info">' + LOCAL_NOTICE + '</div>') +
+          (legacy ? '<label class="check-row"><input type="checkbox" id="pMigrate"><span><b>Import earlier data</b><small>' + legacy.counts + '. Only if it’s yours.</small></span></label>' : '') +
           '<div class="sheet-actions">' + (isEdit ? '<button type="button" class="btn del" id="pDelete">Delete</button>' : '') +
             '<button type="button" class="btn secondary" data-cancel>Cancel</button><button type="submit" class="btn primary">Save Profile</button></div>' +
         '</form>',
@@ -2272,7 +2223,7 @@
                 Receipts.copyLegacyInto(p.id).then(function(n){ if(n) toast(n + " receipt image(s) imported"); })
                   .catch(function(){ toast("Receipt images couldn’t be imported; your records were.", true); });
               }
-              activateProfile(p.id, migrate ? "Profile saved — earlier data imported" : "Profile saved — now create your accounts");
+              activateProfile(p.id, migrate ? "Profile created · earlier data imported" : "Profile created");
             }catch(er){ /* storage error already shown */ }
           });
         }
@@ -2344,7 +2295,6 @@
         "export-month": function(){ exportXlsx(state.month); },
         "export-all": function(){ exportXlsx(null); },
         "backup": backup,
-        "demo": loadDemo,
         "reset": resetAll
       };
       if(actions[act]){
